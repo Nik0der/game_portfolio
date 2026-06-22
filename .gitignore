@@ -5,3 +5,6 @@ dist
 backend/src/data/contact_requests.json
 backend/uploads/*
 !backend/uploads/.gitkeep
+frontend/public/builds/
+*.br
+*.data
