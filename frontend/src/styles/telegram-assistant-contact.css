@@ -1,0 +1,10 @@
+.contactSubmitButton:disabled,
+.finalContactForm input:disabled,
+.finalContactForm textarea:disabled {
+  opacity: .62;
+  cursor: not-allowed;
+}
+
+.formStatus.warning {
+  color: #ffd56a;
+}

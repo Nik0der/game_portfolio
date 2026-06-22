@@ -1,0 +1,220 @@
+/* === Simple transitions patch === */
+/* Shadows of the Nav теперь открывается тем же типом заставки, что и остальные проекты.
+   Убраны туман, свечной glow, сетка/руны и все кривые PNG-слои. */
+
+.shadowTransition,
+.shadowFog,
+.shadowTree,
+.shadowCreature,
+.kolovertyshIntro,
+.shadowRunesIntro,
+.shadowRuneOverlay,
+.shadowWindowPulse {
+  display: none !important;
+}
+
+/* Убираем фон с сеткой из generic-перехода */
+.genericIntroGrid {
+  display: none !important;
+}
+
+/* Новый чистый переход для всех проектов */
+.cleanProjectIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  pointer-events: none;
+  background: #05060d;
+  animation: simpleIntroFade 2.6s ease forwards;
+}
+
+.cleanProjectIntro .genericIntroBg {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.58) saturate(1.08) blur(1.5px);
+  transform: scale(1.12);
+  animation: simpleBgZoom 2.6s cubic-bezier(.16,.8,.2,1) forwards;
+}
+
+.genericIntroVignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,.06), transparent 24%),
+    radial-gradient(circle at 50% 52%, transparent 0 26%, rgba(0,0,0,.62) 70%, #000 100%),
+    linear-gradient(to bottom, rgba(0,0,0,.42), rgba(0,0,0,.12), rgba(0,0,0,.82));
+}
+
+.cleanProjectIntro .genericIntroOrb {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(44vw, 500px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--localAccent), transparent 66%);
+  filter: blur(20px);
+  opacity: .42;
+  animation: simpleOrbPulse 2.6s ease forwards;
+}
+
+.cleanProjectIntro .genericIntroIcon {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: clamp(116px, 15vw, 210px);
+  height: clamp(116px, 15vw, 210px);
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  border-radius: 38px;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow:
+    0 30px 110px rgba(0,0,0,.72),
+    0 0 70px color-mix(in srgb, var(--localAccent) 38%, transparent);
+  animation: simpleIconEnter 2.6s ease forwards;
+}
+
+.cleanProjectIntro .genericIntroText {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 32px rgba(0,0,0,.92);
+  animation: simpleTextMove 2.6s ease forwards;
+}
+
+.cleanProjectIntro .genericIntroText span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: var(--localAccent);
+  font-weight: 950;
+  font-size: clamp(12px, 1.2vw, 16px);
+}
+
+.cleanProjectIntro .genericIntroText b {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(34px, 6vw, 86px);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+/* Для Shadows делаем более мрачную версию, но без тумана/свечей/сеток */
+.theme-nav.cleanProjectIntro .genericIntroBg,
+.theme-shadow.cleanProjectIntro .genericIntroBg {
+  filter: brightness(.42) saturate(.86) contrast(1.12) blur(1.2px);
+}
+
+.theme-nav.cleanProjectIntro .genericIntroVignette,
+.theme-shadow.cleanProjectIntro .genericIntroVignette {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(214,164,91,.08), transparent 23%),
+    radial-gradient(circle at 50% 52%, transparent 0 22%, rgba(0,0,0,.68) 66%, #000 100%),
+    linear-gradient(to bottom, rgba(0,0,0,.58), rgba(0,0,0,.18), rgba(0,0,0,.88));
+}
+
+/* Финальная страница Shadows без лишних наложений */
+.simpleShadowHero .detailHeroBg {
+  filter: brightness(.72) contrast(1.08) saturate(.82);
+}
+
+.simpleShadowContent::before,
+.shadowDetailContent::before {
+  opacity: .36 !important;
+  filter: brightness(.72) saturate(.82);
+}
+
+/* Если предыдущие патчи подключены, принудительно убираем их визуальные хвосты */
+.shadowFogFinal,
+.shadowWindowPulse,
+.shadowRuneOverlay,
+.shadowTransition::after {
+  display: none !important;
+}
+
+@keyframes simpleIntroFade {
+  0%, 82% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes simpleBgZoom {
+  from {
+    transform: scale(1.12);
+    filter: brightness(.58) saturate(1.08) blur(1.5px);
+  }
+  to {
+    transform: scale(1.24);
+    filter: brightness(.42) saturate(1.16) blur(4px);
+  }
+}
+
+@keyframes simpleOrbPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(.35);
+    opacity: 0;
+  }
+  30% {
+    opacity: .55;
+  }
+  74% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: .42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes simpleIconEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.42) rotate(-7deg);
+    filter: blur(12px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    filter: blur(0);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.55);
+    filter: blur(9px);
+  }
+}
+
+@keyframes simpleTextMove {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(24px);
+  }
+  28% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-26px);
+  }
+}

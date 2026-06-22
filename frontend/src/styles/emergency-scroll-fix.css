@@ -1,0 +1,66 @@
+html,
+body,
+#root {
+  min-height: 100%;
+  height: auto !important;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+
+body {
+  position: relative !important;
+}
+
+.portfolioMain,
+main,
+.app,
+.page,
+.pageShell,
+.siteShell {
+  min-height: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.hero,
+.cleanHero {
+  min-height: 100vh;
+}
+
+#spotlight,
+#projects,
+#technical,
+#builds,
+#skills,
+#contact {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 5 !important;
+  min-height: 200px;
+  scroll-margin-top: 100px;
+}
+
+.spotlightSection,
+.projectsSection,
+.technicalSection,
+.buildsSection,
+.section {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+}
+
+.projectGrid {
+  display: grid !important;
+}
+
+.emptyProjects {
+  display: block !important;
+  padding: 30px;
+  color: white;
+  border: 1px solid rgba(255,255,255,.2);
+}

@@ -1,0 +1,482 @@
+/* ONE GAME SHOWCASE ONLY — removes duplicate game tabs/cards and makes the main showcase premium */
+
+.heroOnlyIntro {
+  min-height: 760px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+  align-items: center;
+  gap: 48px;
+}
+
+.heroIntroContent {
+  max-width: 980px !important;
+}
+
+.heroDecorPanel {
+  position: relative;
+  height: 480px;
+  border-radius: 34px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(circle at 40% 20%, rgba(113, 226, 255, .14), transparent 28%),
+    radial-gradient(circle at 72% 70%, rgba(255, 201, 92, .12), transparent 28%),
+    rgba(8, 11, 22, .36);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  box-shadow: 0 34px 120px rgba(0,0,0,.36);
+}
+
+.heroDecorPanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/portfolio/portfolio-hero-collage-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: .34;
+  transform: scale(1.06);
+  animation: oneHeroFloat 14s ease-in-out infinite;
+}
+
+.heroDecorPanel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3,5,12,.78), rgba(3,5,12,.25)),
+    linear-gradient(180deg, rgba(255,255,255,.08), transparent 30%, rgba(0,0,0,.28));
+}
+
+.decorOrb {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: .75;
+}
+
+.decorOrb.one {
+  width: 190px;
+  height: 190px;
+  right: 34px;
+  top: 58px;
+  background: rgba(111, 229, 255, .16);
+  animation: oneOrb 9s ease-in-out infinite;
+}
+
+.decorOrb.two {
+  width: 150px;
+  height: 150px;
+  left: 44px;
+  bottom: 54px;
+  background: rgba(255, 190, 80, .15);
+  animation: oneOrb 11s ease-in-out infinite reverse;
+}
+
+.decorLines {
+  position: absolute;
+  z-index: 3;
+  inset: 30px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  box-shadow: inset 0 0 42px rgba(100, 225, 255, .08);
+}
+
+.oneShowcaseSection {
+  padding-top: 20px !important;
+}
+
+.oneShowcaseTop {
+  width: min(1500px, calc(100% - 48px));
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.oneShowcaseTop h2 {
+  margin: 0;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: .9;
+  letter-spacing: -0.075em;
+}
+
+.oneShowcaseControls {
+  display: flex;
+  gap: 12px;
+}
+
+.oneShowcaseCard {
+  width: min(1500px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 36px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(4, 6, 14, .74);
+  box-shadow: 0 42px 150px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);
+  transform-style: preserve-3d;
+}
+
+.oneShowcaseCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background-image: var(--project-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .92;
+  transform: scale(1.04) translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -8px), 0);
+  animation: oneBgBreath 14s ease-in-out infinite;
+}
+
+.oneShowcaseCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3,5,12,.985) 0%, rgba(3,5,12,.93) 35%, rgba(3,5,12,.62) 63%, rgba(3,5,12,.28) 100%),
+    radial-gradient(circle at calc(72% + var(--mx, 0) * 8%) calc(32% + var(--my, 0) * 8%), rgba(104,210,255,.18), transparent 34%),
+    radial-gradient(circle at 86% 74%, rgba(255,193,84,.14), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,.055), transparent 20%, rgba(0,0,0,.24));
+}
+
+.oneShowcaseInner {
+  min-height: 650px;
+  padding: 78px 74px 46px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+  align-items: center;
+  gap: 58px;
+}
+
+.oneShowcaseText {
+  max-width: 780px;
+  transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 5px), 0);
+  transition: transform .16s ease-out;
+}
+
+.oneBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.oneProjectIcon {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 18px 50px rgba(0,0,0,.42);
+}
+
+.oneShowcaseText h3 {
+  margin: 0;
+  font-size: clamp(58px, 6.8vw, 110px);
+  line-height: .9;
+  letter-spacing: -0.078em;
+  text-shadow: 0 26px 86px rgba(0,0,0,.65);
+}
+
+.oneDescription {
+  margin: 28px 0 0;
+  max-width: 720px;
+  font-size: clamp(18px, 1.65vw, 24px);
+  line-height: 1.48;
+  color: rgba(232,238,255,.84);
+  text-shadow: 0 10px 38px rgba(0,0,0,.65);
+}
+
+.oneRole {
+  margin-top: 28px;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 17px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,213,145,.22);
+  background: rgba(9,12,22,.72);
+  backdrop-filter: blur(18px);
+}
+
+.oneRole b {
+  color: #fff;
+  white-space: nowrap;
+}
+
+.oneRole span {
+  color: rgba(232,238,255,.82);
+}
+
+.oneTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.oneTags span {
+  padding: 10px 15px;
+  border-radius: 999px;
+  color: rgba(245,248,255,.88);
+  background: rgba(13,17,30,.72);
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(12px);
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.oneActions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.oneActions .btn {
+  min-height: 54px;
+}
+
+.onePlayButton {
+  background: rgba(255,255,255,.08) !important;
+}
+
+.onePreviewWrap {
+  position: relative;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(4, 6, 14, .64);
+  box-shadow: 0 34px 100px rgba(0,0,0,.48);
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  transform: perspective(900px) rotateY(calc(-5deg + var(--mx, 0) * 2deg)) rotateX(calc(var(--my, 0) * -1.5deg));
+  transition: transform .16s ease-out, box-shadow .25s ease;
+}
+
+.oneShowcaseCard:hover .onePreviewWrap {
+  box-shadow: 0 38px 140px rgba(0,0,0,.56), 0 0 64px rgba(100,210,255,.08);
+}
+
+.oneWindowTop {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  background: rgba(0,0,0,.35);
+}
+
+.oneWindowTop span {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.3);
+}
+
+.oneWindowTop b {
+  margin-left: auto;
+  color: rgba(255,255,255,.78);
+  font-size: 13px;
+}
+
+.onePreviewImage {
+  position: relative;
+  height: 338px;
+  background-size: cover;
+  background-position: center;
+}
+
+.onePreviewImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(0,0,0,.56)),
+    radial-gradient(circle at 50% 20%, rgba(255,255,255,.08), transparent 30%);
+}
+
+.onePreviewGlow {
+  position: absolute;
+  inset: auto 28px 28px 28px;
+  height: 70px;
+  border-radius: 999px;
+  background: rgba(110,220,255,.16);
+  filter: blur(34px);
+}
+
+.oneMiniStats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  color: rgba(238,242,255,.82);
+  font-weight: 750;
+}
+
+.oneMiniStats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oneProjectNav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border-top: 1px solid rgba(255,255,255,.11);
+  background: rgba(3,5,12,.66);
+  backdrop-filter: blur(18px);
+}
+
+.oneProjectNav button {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  color: rgba(234,238,255,.76);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.1);
+  cursor: pointer;
+  text-align: left;
+  transition: .22s ease;
+}
+
+.oneProjectNav button:hover,
+.oneProjectNav button.active {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+.oneProjectNav button span {
+  color: #ffce69;
+  font-weight: 950;
+  font-size: 20px;
+}
+
+.oneProjectNav button img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.oneProjectNav button b {
+  font-size: 16px;
+  line-height: 1.12;
+}
+
+/* скрываем дублирующие блоки с карточками игр */
+.projectsSection,
+.technicalSection {
+  display: none !important;
+}
+
+/* убираем старое превью-переключатель в Hero, чтобы игры не дублировались наверху */
+.heroStage {
+  display: none !important;
+}
+
+.project-shadow-of-the-nav::before,
+.project-forest-survival-prototype::before {
+  background-position: center right !important;
+}
+
+.project-meme-tavern::before,
+.project-digital-circus-clicker::before {
+  background-position: center right !important;
+}
+
+.project-pc-platformer::before {
+  background-position: center center !important;
+}
+
+@keyframes oneBgBreath {
+  0%, 100% {
+    filter: saturate(1.04) brightness(.98);
+  }
+  50% {
+    filter: saturate(1.14) brightness(1.06);
+  }
+}
+
+@keyframes oneHeroFloat {
+  0%, 100% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-12px, -6px, 0);
+  }
+}
+
+@keyframes oneOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 18px, 0) scale(1.08);
+  }
+}
+
+@media (max-width: 1100px) {
+  .heroOnlyIntro {
+    grid-template-columns: 1fr;
+    min-height: auto !important;
+  }
+
+  .heroDecorPanel {
+    display: none;
+  }
+
+  .oneShowcaseInner {
+    grid-template-columns: 1fr;
+    padding: 44px 28px 32px;
+  }
+
+  .onePreviewWrap {
+    max-width: 620px;
+  }
+
+  .oneShowcaseText h3 {
+    font-size: clamp(44px, 12vw, 84px);
+  }
+}
+
+@media (max-width: 700px) {
+  .oneShowcaseCard,
+  .oneShowcaseTop {
+    width: min(100% - 24px, 1500px);
+  }
+
+  .oneShowcaseCard {
+    border-radius: 24px;
+  }
+
+  .oneShowcaseInner {
+    padding: 32px 18px 24px;
+  }
+
+  .oneRole {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .onePreviewImage {
+    height: 220px;
+  }
+
+  .oneProjectNav {
+    grid-template-columns: 1fr;
+  }
+}

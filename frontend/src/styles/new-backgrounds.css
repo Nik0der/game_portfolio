@@ -1,0 +1,122 @@
+
+/* New portfolio backgrounds patch */
+
+:root {
+  --site-main-bg: url("/backgrounds/site-main-bg.jpg");
+  --games-section-bg: url("/backgrounds/games-section-bg.jpg");
+  --tech-section-bg: url("/backgrounds/tech-section-bg.jpg");
+  --presentation-bg: url("/backgrounds/presentation-bg.jpg");
+  --developer-about-img: url("/about/developer-about.jpg");
+}
+
+/* Main page atmosphere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
+  background:
+    linear-gradient(180deg, rgba(3,5,12,.42), rgba(3,5,12,.92)),
+    var(--site-main-bg) center top / cover no-repeat;
+  opacity: .72;
+}
+
+.app::before,
+.pageShell::before,
+.siteShell::before {
+  background-image:
+    linear-gradient(180deg, rgba(3,5,12,.28), rgba(3,5,12,.88)),
+    var(--site-main-bg) !important;
+  background-size: cover !important;
+  background-position: center top !important;
+}
+
+/* Game projects section */
+#projects,
+.gamesSection,
+.projectsSection {
+  position: relative;
+  isolation: isolate;
+}
+
+#projects::before,
+.gamesSection::before,
+.projectsSection::before {
+  content: "";
+  position: absolute;
+  inset: -70px 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5,7,16,.88), rgba(5,7,16,.58), rgba(5,7,16,.94)),
+    var(--games-section-bg) center / cover no-repeat;
+  opacity: .48;
+  mask-image: linear-gradient(180deg, transparent, black 14%, black 82%, transparent);
+}
+
+/* Technical / education projects section */
+#education,
+#tech,
+.educationSection,
+.techSection,
+.universitySection {
+  position: relative;
+  isolation: isolate;
+}
+
+#education::before,
+#tech::before,
+.educationSection::before,
+.techSection::before,
+.universitySection::before {
+  content: "";
+  position: absolute;
+  inset: -70px 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5,7,16,.92), rgba(5,7,16,.62), rgba(5,7,16,.94)),
+    var(--tech-section-bg) center / cover no-repeat;
+  opacity: .5;
+  mask-image: linear-gradient(180deg, transparent, black 14%, black 82%, transparent);
+}
+
+/* About section visual */
+.aboutVisual,
+.aboutImage,
+.developerVisual,
+.profileVisual {
+  background-image:
+    linear-gradient(180deg, rgba(4,6,14,.08), rgba(4,6,14,.42)),
+    var(--developer-about-img) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.aboutVisual img,
+.aboutImage img,
+.developerVisual img,
+.profileVisual img {
+  object-fit: cover;
+}
+
+/* Presentation mode background */
+.presentationMode,
+.presentationShell,
+.presentationPage,
+.presentationBackdrop {
+  background-image:
+    linear-gradient(180deg, rgba(3,5,12,.38), rgba(3,5,12,.92)),
+    var(--presentation-bg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Graphs/database project visual fallback */
+.theme-education .detailHeroBg,
+.theme-tech .detailHeroBg {
+  background-image:
+    linear-gradient(180deg, rgba(3,5,12,.3), rgba(3,5,12,.86)),
+    var(--tech-section-bg) !important;
+}

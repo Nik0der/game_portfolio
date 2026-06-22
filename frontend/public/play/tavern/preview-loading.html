@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Meme Taverna Loading Preview</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        #loading-cover {
+            position: fixed;
+        }
+
+        #unity-progress-bar-empty {
+            display: block !important;
+        }
+
+        .spinner {
+            display: none !important;
+        }
+
+        .preview-badge {
+            position: fixed;
+            left: 18px;
+            top: 18px;
+            z-index: 10;
+            padding: 10px 14px;
+            border-radius: 999px;
+            color: rgba(255, 248, 232, 0.78);
+            background: rgba(15, 12, 11, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font: 700 13px/1.2 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            backdrop-filter: blur(12px);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-badge">Предпросмотр загрузки</div>
+
+    <div id="loading-cover">
+        <div class="loading-backdrop" aria-hidden="true"></div>
+        <div class="loading-vignette" aria-hidden="true"></div>
+        <div class="loading-grain" aria-hidden="true"></div>
+
+        <main id="unity-loading-bar" class="loading-layout" aria-live="polite">
+            <section class="loading-hero" aria-hidden="true">
+                <div class="hero-fallback">
+                    <div class="hero-table"></div>
+                    <div class="hero-card hero-card-a"></div>
+                    <div class="hero-card hero-card-b"></div>
+                    <div class="hero-card hero-card-c"></div>
+                </div>
+                <div class="spark spark-a"></div>
+                <div class="spark spark-b"></div>
+                <div class="spark spark-c"></div>
+            </section>
+
+            <section class="loading-panel">
+                <div id="unity-logo" class="brand-mark">
+                    <div class="brand-fallback">Meme Taverna</div>
+                </div>
+
+                <div class="loading-copy">
+                    <p class="eyebrow">Демо загружается</p>
+                    <h1>Мемы уже занимают столики</h1>
+                    <p id="loading-status">Разогреваем таверну...</p>
+                </div>
+
+                <div class="progress-wrap">
+                    <div class="progress-topline">
+                        <span>Загрузка</span>
+                        <strong id="loading-percent">0%</strong>
+                    </div>
+                    <div id="unity-progress-bar-empty" class="progress-track">
+                        <div id="unity-progress-bar-full" class="progress-fill"></div>
+                        <div class="progress-shine"></div>
+                    </div>
+                    <div class="spinner">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="loading-tip">
+                    <span class="tip-dot"></span>
+                    <span id="loading-tip-text">Карточку можно перетащить прямо на мема.</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const loadingCover = document.querySelector("#loading-cover");
+        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+        const loadingPercent = document.querySelector("#loading-percent");
+        const loadingStatus = document.querySelector("#loading-status");
+        const loadingTipText = document.querySelector("#loading-tip-text");
+        const loadingTips = [
+            "Карточку можно перетащить прямо на мема.",
+            "Пульсирующие кнопки показывают доступные улучшения.",
+            "Сундуки открывают новые блюда для таверны.",
+            "Комнаты усиливают гостей и делают заказы выгоднее."
+        ];
+        let loadingTipIndex = 0;
+        let startedAt = performance.now();
+
+        setInterval(() => {
+            loadingTipIndex = (loadingTipIndex + 1) % loadingTips.length;
+            loadingTipText.textContent = loadingTips[loadingTipIndex];
+        }, 3600);
+
+        function renderProgress(progress) {
+            const clampedProgress = Math.max(0.05, Math.min(progress, 0.96));
+            progressBarFull.style.width = `${100 * clampedProgress}%`;
+            loadingCover.style.setProperty("--load-progress", clampedProgress);
+            loadingPercent.textContent = `${Math.round(100 * clampedProgress)}%`;
+
+            if (clampedProgress < 0.25) loadingStatus.textContent = "Собираем мемы за столами...";
+            else if (clampedProgress < 0.55) loadingStatus.textContent = "Готовим карточки и сундуки...";
+            else if (clampedProgress < 0.85) loadingStatus.textContent = "Наводим уют в комнатах...";
+            else loadingStatus.textContent = "Почти готово, открываем двери...";
+        }
+
+        function tick() {
+            const now = performance.now();
+            const elapsed = (now - startedAt) / 1000;
+            const loopDuration = 12;
+            const loopProgress = (elapsed % loopDuration) / loopDuration;
+            const easedProgress = 1 - Math.pow(1 - loopProgress, 2.2);
+
+            renderProgress(easedProgress);
+        }
+
+        tick();
+        setInterval(tick, 80);
+    </script>
+</body>
+</html>

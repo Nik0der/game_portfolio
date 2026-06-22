@@ -1,0 +1,175 @@
+/* Fix project background after thematic animations.
+   Причина: предыдущий патч занял .finalShowcaseCard::before и перебил фон проекта.
+   Этот фикс возвращает ::before под фон карточки. */
+
+/* 1. Возвращаем фоновую картинку проекта */
+.finalShowcaseCard[data-project-id]::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -4 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: inherit !important;
+  opacity: .92 !important;
+  filter: none !important;
+  pointer-events: none !important;
+  background-image: var(--project-bg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transform: scale(1.04) !important;
+  animation: fixedProjectBgFloat 13s ease-in-out infinite !important;
+}
+
+/* 2. Возвращаем затемнение поверх фона, чтобы текст читался */
+.finalShowcaseCard[data-project-id]::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -3 !important;
+  width: auto !important;
+  height: auto !important;
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(90deg, rgba(3,5,12,.97) 0%, rgba(3,5,12,.90) 35%, rgba(3,5,12,.60) 66%, rgba(3,5,12,.28) 100%),
+    radial-gradient(circle at 78% 34%, rgba(100,210,255,.15), transparent 34%),
+    radial-gradient(circle at 84% 72%, rgba(255,190,92,.11), transparent 30%),
+    linear-gradient(180deg, rgba(255,255,255,.05), transparent 18%, rgba(0,0,0,.24)) !important;
+  animation: none !important;
+}
+
+/* 3. Тематические glow-эффекты переносим внутрь карточки, не трогая фон */
+.finalShowcaseInner::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 32px !important;
+  top: 44px !important;
+  width: 360px !important;
+  height: 360px !important;
+  border-radius: 999px !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  opacity: .55 !important;
+  filter: blur(42px) !important;
+  animation: fixedThemeGlow 5.5s ease-in-out infinite !important;
+}
+
+/* Цвет glow для разных вкладок */
+.finalShowcaseCard[data-project-id="shadow-of-the-nav"] .finalShowcaseInner::after {
+  background: radial-gradient(circle, rgba(92,128,98,.42), transparent 68%) !important;
+}
+
+.finalShowcaseCard[data-project-id="forest-survival-prototype"] .finalShowcaseInner::after {
+  background: radial-gradient(circle, rgba(255,132,50,.42), transparent 68%) !important;
+}
+
+.finalShowcaseCard[data-project-id="meme-tavern"] .finalShowcaseInner::after {
+  background: radial-gradient(circle, rgba(255,184,66,.44), transparent 68%) !important;
+}
+
+.finalShowcaseCard[data-project-id="pc-platformer"] .finalShowcaseInner::after {
+  background: radial-gradient(circle, rgba(68,214,255,.42), transparent 68%) !important;
+}
+
+.finalShowcaseCard[data-project-id="digital-circus-clicker"] .finalShowcaseInner::after {
+  background: radial-gradient(circle, rgba(255,88,207,.42), transparent 68%) !important;
+}
+
+/* 4. Оставляем видимые тематические элементы только возле превью, но уменьшаем, чтобы не выглядело как огромная клякса */
+.finalFloatingArt::before,
+.finalFloatingArt::after,
+.finalFloatingImage::before,
+.finalFloatingImage::after {
+  pointer-events: none !important;
+}
+
+/* Digital Circus: уменьшаем огромные шары */
+.finalShowcaseCard[data-project-id="digital-circus-clicker"] .finalFloatingArt::before {
+  width: 54px !important;
+  height: 54px !important;
+  left: -26px !important;
+  bottom: 58px !important;
+  opacity: .85 !important;
+}
+
+.finalShowcaseCard[data-project-id="digital-circus-clicker"] .finalFloatingArt::after {
+  width: 46px !important;
+  height: 46px !important;
+  right: -18px !important;
+  top: 54px !important;
+  opacity: .85 !important;
+}
+
+/* Meme Tavern: уменьшаем монету/карту */
+.finalShowcaseCard[data-project-id="meme-tavern"] .finalFloatingArt::before {
+  width: 50px !important;
+  height: 66px !important;
+  left: -34px !important;
+  top: 58px !important;
+  opacity: .86 !important;
+}
+
+.finalShowcaseCard[data-project-id="meme-tavern"] .finalFloatingArt::after {
+  width: 48px !important;
+  height: 48px !important;
+  right: -22px !important;
+  bottom: 62px !important;
+  opacity: .88 !important;
+}
+
+/* Forest: костёр меньше */
+.finalShowcaseCard[data-project-id="forest-survival-prototype"] .finalFloatingArt::before {
+  width: 72px !important;
+  height: 72px !important;
+  right: -22px !important;
+  bottom: 44px !important;
+}
+
+/* Platformer: шестерня меньше */
+.finalShowcaseCard[data-project-id="pc-platformer"] .finalFloatingArt::before {
+  width: 82px !important;
+  height: 82px !important;
+  right: -28px !important;
+  bottom: 42px !important;
+}
+
+/* Shadows: дерево меньше */
+.finalShowcaseCard[data-project-id="shadow-of-the-nav"] .finalFloatingArt::before {
+  width: 130px !important;
+  height: 260px !important;
+  right: -40px !important;
+  bottom: 42px !important;
+  opacity: .55 !important;
+}
+
+@keyframes fixedProjectBgFloat {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-10px, -6px, 0);
+  }
+}
+
+@keyframes fixedThemeGlow {
+  0%, 100% {
+    transform: scale(.94);
+    opacity: .42;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: .72;
+  }
+}
+
+@media (max-width: 780px) {
+  .finalShowcaseInner::after {
+    width: 230px !important;
+    height: 230px !important;
+    right: -60px !important;
+    top: 90px !important;
+  }
+}

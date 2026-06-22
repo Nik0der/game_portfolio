@@ -1,0 +1,176 @@
+/* Fix showcase resizing + replace Meme Tavern image */
+
+.project-meme-tavern,
+[data-project-id="meme-tavern"] {
+  --project-bg: url("/images/portfolio/meme-tavern-fun-card-bg.jpg") !important;
+}
+
+.project-meme-tavern::before,
+[data-project-id="meme-tavern"]::before {
+  background-image: url("/images/portfolio/meme-tavern-fun-card-bg.jpg") !important;
+}
+
+/* фиксируем размер большой витрины: цирк/лес больше не раздувают окно */
+.oneShowcaseCard,
+.premiumSpotlightCard,
+.spotlightWithProjectBg {
+  height: 780px !important;
+  max-height: 780px !important;
+  min-height: 780px !important;
+}
+
+.oneShowcaseInner,
+.premiumSpotlightInner {
+  height: 650px !important;
+  min-height: 650px !important;
+  max-height: 650px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.oneShowcaseText,
+.premiumSpotlightText {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.oneShowcaseText h3,
+.premiumSpotlightText h3 {
+  max-height: 205px !important;
+  overflow: hidden !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+.oneDescription,
+.premiumDescription {
+  max-height: 108px !important;
+  overflow: hidden !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+.oneRole,
+.premiumRole {
+  max-height: 72px !important;
+  overflow: hidden !important;
+}
+
+.oneRole span,
+.premiumRole span {
+  overflow: hidden !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+.oneTags,
+.premiumTags {
+  max-height: 92px !important;
+  overflow: hidden !important;
+}
+
+.oneActions,
+.premiumActions {
+  max-height: 70px !important;
+  overflow: hidden !important;
+}
+
+/* правое превью тоже фиксируем, чтобы не толкало карточку */
+.floatingGameArt {
+  height: 430px !important;
+  max-height: 430px !important;
+  min-height: 430px !important;
+}
+
+.floatingArtImage {
+  inset: 18px 0 58px 0 !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* если используется старая рамка */
+.onePreviewWrap,
+.premiumPreviewWrap {
+  height: 430px !important;
+  max-height: 430px !important;
+  min-height: 430px !important;
+}
+
+.onePreviewImage,
+.premiumPreviewImage {
+  height: 330px !important;
+  max-height: 330px !important;
+}
+
+/* нижняя навигация фиксированной высоты */
+.oneProjectNav,
+.premiumProjectNav {
+  height: 130px !important;
+  max-height: 130px !important;
+  overflow: hidden !important;
+}
+
+.oneProjectNav button,
+.premiumProjectNav button {
+  min-height: 86px !important;
+  height: 86px !important;
+  overflow: hidden !important;
+}
+
+.oneProjectNav button b,
+.premiumProjectNav button b {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* карточки в игровой сетке, если она включена */
+.projectCard {
+  height: 740px !important;
+  min-height: 740px !important;
+  max-height: 740px !important;
+}
+
+.projectBody {
+  overflow: hidden !important;
+}
+
+.projectDescription {
+  max-height: 82px !important;
+  overflow: hidden !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+@media (max-width: 1100px) {
+  .oneShowcaseCard,
+  .premiumSpotlightCard,
+  .spotlightWithProjectBg {
+    height: auto !important;
+    max-height: none !important;
+    min-height: auto !important;
+  }
+
+  .oneShowcaseInner,
+  .premiumSpotlightInner {
+    height: auto !important;
+    max-height: none !important;
+    min-height: auto !important;
+  }
+
+  .floatingGameArt {
+    height: 330px !important;
+    min-height: 330px !important;
+  }
+
+  .oneProjectNav,
+  .premiumProjectNav {
+    height: auto !important;
+    max-height: none !important;
+  }
+}

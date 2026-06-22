@@ -1,0 +1,140 @@
+/* Русификация и видео */
+.theme-forest {
+  --localAccent: #58d37a;
+}
+
+.cardPreviewVideo,
+.visualFrame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .28s ease, transform .6s ease;
+  transform: scale(1.04);
+}
+
+.projectCard:hover .cardPreviewVideo,
+.visualFrame video {
+  opacity: .72;
+}
+
+.localVideoFrame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: #000;
+}
+
+.localVideoFrame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.clipList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.clipList button {
+  text-align: left;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: white;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+}
+
+.clipList button.active {
+  border-color: color-mix(in srgb, var(--localAccent) 55%, white 10%);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--localAccent) 22%, transparent);
+}
+
+.clipList img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  display: block;
+}
+
+.clipList span {
+  display: block;
+  padding: 10px 12px 12px;
+  font-weight: 850;
+}
+
+.clipGallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.clipCard {
+  position: relative;
+  min-height: 210px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 24px;
+  background: rgba(255,255,255,.06);
+  color: white;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.clipCard video {
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(.78);
+  transition: .25s ease;
+}
+
+.clipCard:hover video {
+  transform: scale(1.04);
+  filter: brightness(.95);
+}
+
+.clipCard span {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.48);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 10px 12px;
+  font-weight: 900;
+}
+
+.videoPlaceholder {
+  cursor: pointer;
+  color: inherit;
+}
+
+.hoverVideoButton {
+  color: white;
+}
+
+.projectSubtitle,
+.eyebrow {
+  letter-spacing: .12em;
+}
+
+/* Убираем английский визуально в новых местах не через JS, а через заменённые компоненты */

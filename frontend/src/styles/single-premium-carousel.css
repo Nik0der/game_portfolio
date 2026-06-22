@@ -1,0 +1,355 @@
+/* One premium animated carousel instead of repeated project tabs */
+
+.premiumSpotlightSection {
+  padding-top: 42px !important;
+}
+
+.premiumSpotlightTop {
+  max-width: 1500px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.premiumSpotlightTop h2 {
+  margin: 0;
+  font-size: clamp(46px, 7vw, 86px);
+  line-height: .92;
+  letter-spacing: -0.07em;
+}
+
+.premiumControls {
+  display: flex;
+  gap: 12px;
+}
+
+.premiumSpotlightCard {
+  width: min(1500px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 34px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(4, 6, 14, .72);
+  box-shadow: 0 38px 140px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.premiumSpotlightCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background-image: var(--project-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .9;
+  transform: scale(1.03);
+  animation: premiumBgFloat 13s ease-in-out infinite;
+}
+
+.premiumSpotlightCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3,5,12,.98) 0%, rgba(3,5,12,.91) 35%, rgba(3,5,12,.64) 62%, rgba(3,5,12,.3) 100%),
+    radial-gradient(circle at 78% 34%, rgba(100,210,255,.18), transparent 33%),
+    radial-gradient(circle at 85% 72%, rgba(255,190,92,.13), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,.05), transparent 18%, rgba(0,0,0,.2));
+}
+
+.premiumSpotlightInner {
+  min-height: 620px;
+  padding: 76px 72px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+  align-items: center;
+  gap: 54px;
+}
+
+.premiumSpotlightText {
+  max-width: 760px;
+}
+
+.premiumBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.premiumProjectIcon {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 18px 48px rgba(0,0,0,.4);
+}
+
+.premiumSpotlightText h3 {
+  margin: 0;
+  font-size: clamp(54px, 6.4vw, 104px);
+  line-height: .9;
+  letter-spacing: -0.075em;
+  text-shadow: 0 24px 80px rgba(0,0,0,.62);
+}
+
+.premiumDescription {
+  margin: 28px 0 0;
+  max-width: 700px;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.48;
+  color: rgba(232,238,255,.84);
+  text-shadow: 0 10px 38px rgba(0,0,0,.65);
+}
+
+.premiumRole {
+  margin-top: 28px;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 17px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,213,145,.22);
+  background: rgba(9,12,22,.72);
+  backdrop-filter: blur(18px);
+}
+
+.premiumRole b {
+  color: #fff;
+  white-space: nowrap;
+}
+
+.premiumRole span {
+  color: rgba(232,238,255,.82);
+}
+
+.premiumTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.premiumTags span {
+  padding: 10px 15px;
+  border-radius: 999px;
+  color: rgba(245,248,255,.88);
+  background: rgba(13,17,30,.72);
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(12px);
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.premiumActions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.premiumActions .btn {
+  min-height: 54px;
+}
+
+.premiumPlayButton {
+  background: rgba(255,255,255,.08) !important;
+}
+
+.premiumPreviewWrap {
+  position: relative;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(4, 6, 14, .64);
+  box-shadow: 0 34px 100px rgba(0,0,0,.48);
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+}
+
+.premiumWindowTop {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  background: rgba(0,0,0,.35);
+}
+
+.premiumWindowTop span {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.3);
+}
+
+.premiumWindowTop b {
+  margin-left: auto;
+  color: rgba(255,255,255,.78);
+  font-size: 13px;
+}
+
+.premiumPreviewImage {
+  position: relative;
+  height: 330px;
+  background-size: cover;
+  background-position: center;
+}
+
+.premiumPreviewImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(0,0,0,.55)),
+    radial-gradient(circle at 50% 20%, rgba(255,255,255,.08), transparent 30%);
+}
+
+.premiumPreviewGlow {
+  position: absolute;
+  inset: auto 28px 28px 28px;
+  height: 70px;
+  border-radius: 999px;
+  background: rgba(110,220,255,.16);
+  filter: blur(34px);
+}
+
+.premiumMiniStats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  color: rgba(238,242,255,.82);
+  font-weight: 750;
+}
+
+.premiumMiniStats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.premiumProjectNav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border-top: 1px solid rgba(255,255,255,.11);
+  background: rgba(3,5,12,.66);
+  backdrop-filter: blur(18px);
+}
+
+.premiumProjectNav button {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  color: rgba(234,238,255,.76);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.1);
+  cursor: pointer;
+  text-align: left;
+  transition: .22s ease;
+}
+
+.premiumProjectNav button:hover,
+.premiumProjectNav button.active {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+.premiumProjectNav button span {
+  color: #ffce69;
+  font-weight: 950;
+  font-size: 20px;
+}
+
+.premiumProjectNav button img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.premiumProjectNav button b {
+  font-size: 16px;
+  line-height: 1.12;
+}
+
+/* убрать старую сетку игровых проектов, чтобы не было 4 одинаковых вкладок */
+.projectsSection {
+  display: none !important;
+}
+
+.project-shadow-of-the-nav::before,
+.project-forest-survival-prototype::before {
+  background-position: center right !important;
+}
+
+.project-meme-tavern::before,
+.project-digital-circus-clicker::before {
+  background-position: center right !important;
+}
+
+.project-pc-platformer::before {
+  background-position: center center !important;
+}
+
+@keyframes premiumBgFloat {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-12px, -6px, 0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .premiumSpotlightInner {
+    grid-template-columns: 1fr;
+    padding: 44px 28px 32px;
+  }
+
+  .premiumPreviewWrap {
+    max-width: 620px;
+  }
+
+  .premiumSpotlightText h3 {
+    font-size: clamp(44px, 12vw, 84px);
+  }
+}
+
+@media (max-width: 700px) {
+  .premiumSpotlightCard {
+    width: min(100% - 24px, 1500px);
+    border-radius: 24px;
+  }
+
+  .premiumSpotlightInner {
+    padding: 32px 18px 24px;
+  }
+
+  .premiumRole {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .premiumPreviewImage {
+    height: 220px;
+  }
+
+  .premiumProjectNav {
+    grid-template-columns: 1fr;
+  }
+}

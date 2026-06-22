@@ -1,0 +1,380 @@
+/* Meme Tavern detail page polish:
+   фон, предметы по краям, мягкая анимация блока билда.
+   Логику сайта не трогает. */
+
+.detailPage.project-meme-tavern {
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255, 189, 74, .18), transparent 34%),
+    radial-gradient(circle at 18% 76%, rgba(168, 92, 255, .12), transparent 32%),
+    #090707;
+}
+
+/* Тёплый фон поверх hero, чтобы не выглядело пусто */
+.detailPage.project-meme-tavern .detailHero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(255, 203, 96, .18), transparent 28%),
+    radial-gradient(circle at 22% 76%, rgba(198, 106, 255, .12), transparent 30%),
+    linear-gradient(90deg, rgba(6,4,5,.82), rgba(10,6,8,.36), rgba(10,6,8,.72));
+  mix-blend-mode: screen;
+  opacity: .72;
+}
+
+.detailPage.project-meme-tavern .detailHeroContent,
+.detailPage.project-meme-tavern .backButton {
+  position: relative;
+  z-index: 3;
+}
+
+/* Падающие предметы слева */
+.detailPage.project-meme-tavern::before {
+  content: "";
+  position: fixed;
+  left: -26px;
+  top: -260px;
+  width: 250px;
+  height: calc(100vh + 520px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: .38;
+  filter: drop-shadow(0 24px 38px rgba(0,0,0,.32));
+  background-image:
+    url("/images/tavern-items/CARD_015_tabalapka_cookie.jpeg"),
+    url("/images/tavern-items/CARD_050_pepe_mint_tea.jpeg"),
+    url("/images/tavern-items/CARD_032_wild_cucumber.jpeg"),
+    url("/images/tavern-items/CARD_047_trollface_prankkit.jpeg"),
+    url("/images/tavern-items/CARD_027_dad_bread.jpeg");
+  background-repeat: no-repeat;
+  background-size: 82px 82px, 96px 96px, 104px 104px, 88px 88px, 104px 104px;
+  background-position:
+    22px 40px,
+    128px 210px,
+    44px 390px,
+    142px 610px,
+    28px 830px;
+  animation: tavernItemsFallLeft 18s linear infinite;
+}
+
+/* Падающие предметы справа */
+.detailPage.project-meme-tavern::after {
+  content: "";
+  position: fixed;
+  right: -22px;
+  top: -320px;
+  width: 260px;
+  height: calc(100vh + 640px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: .42;
+  filter: drop-shadow(0 24px 38px rgba(0,0,0,.34));
+  background-image:
+    url("/images/tavern-items/CARD_005_lava_chips.jpeg"),
+    url("/images/tavern-items/CARD_014_doshik.jpeg"),
+    url("/images/tavern-items/CARD_026_four_crusts.jpeg"),
+    url("/images/tavern-items/CARD_031_don_megaladon.jpeg"),
+    url("/images/tavern-items/CARD_041_amogus_jelly.jpeg");
+  background-repeat: no-repeat;
+  background-size: 106px 106px, 98px 98px, 112px 112px, 92px 92px, 84px 84px;
+  background-position:
+    120px 60px,
+    22px 250px,
+    118px 470px,
+    34px 710px,
+    148px 930px;
+  animation: tavernItemsFallRight 21s linear infinite;
+}
+
+/* Чтобы предметы не перекрывали текст */
+.detailPage.project-meme-tavern .detailHero,
+.detailPage.project-meme-tavern .detailContent {
+  position: relative;
+  z-index: 4;
+}
+
+/* Вкладки проекта — чуть более premium */
+.detailPage.project-meme-tavern .detailTabs {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 208, 100, .14), transparent 34%),
+    rgba(255,255,255,.055);
+  border-color: rgba(255, 208, 100, .16);
+  box-shadow: 0 18px 60px rgba(0,0,0,.20);
+}
+
+.detailPage.project-meme-tavern .detailTabs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 116, .16), transparent);
+  transform: translateX(-120%);
+  animation: tavernTabsShine 5s ease-in-out infinite;
+}
+
+.detailPage.project-meme-tavern .detailTabs button.active {
+  background: linear-gradient(135deg, #ffd36a, #ff9b4f);
+  color: #1b0d03;
+  box-shadow: 0 12px 38px rgba(255, 170, 72, .28);
+}
+
+/* Карточки обзора — добавить глубины */
+.detailPage.project-meme-tavern .infoPanel {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255, 206, 98, .10), transparent 34%),
+    rgba(255,255,255,.055);
+  border-color: rgba(255, 208, 100, .13);
+}
+
+.detailPage.project-meme-tavern .infoPanel::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.10), transparent 32%);
+  opacity: 0;
+  transform: translate3d(-30px, 30px, 0);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.detailPage.project-meme-tavern .infoPanel:hover::before {
+  opacity: .7;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Блок билда превращаем в отдельную красивую сцену */
+.detailPage.project-meme-tavern .projectBuildBlock {
+  position: relative;
+  margin-top: 54px;
+  padding: 42px;
+  border: 1px solid rgba(255, 208, 100, .14);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 211, 106, .16), transparent 30%),
+    radial-gradient(circle at 84% 10%, rgba(188, 92, 255, .14), transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.028));
+  box-shadow: 0 38px 140px rgba(0,0,0,.34);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  animation: tavernBuildSceneEnter .82s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+/* Лёгкий фон предметов внутри блока билда */
+.detailPage.project-meme-tavern .projectBuildBlock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    url("/images/tavern-items/CARD_015_tabalapka_cookie.jpeg"),
+    url("/images/tavern-items/CARD_005_lava_chips.jpeg"),
+    url("/images/tavern-items/CARD_050_pepe_mint_tea.jpeg"),
+    url("/images/tavern-items/CARD_047_trollface_prankkit.jpeg");
+  background-repeat: no-repeat;
+  background-size: 120px 120px, 150px 150px, 125px 125px, 110px 110px;
+  background-position:
+    4% 12%,
+    92% 8%,
+    12% 88%,
+    86% 78%;
+  filter: blur(.2px) saturate(1.1);
+  animation: tavernBuildItemsFloat 8s ease-in-out infinite alternate;
+}
+
+.detailPage.project-meme-tavern .projectBuildBlock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 44%, rgba(255,255,255,.08) 50%, transparent 56%),
+    radial-gradient(circle at 65% 42%, rgba(255, 199, 90, .12), transparent 34%);
+  transform: translateX(-120%);
+  animation: tavernBuildBigShine 7s ease-in-out infinite;
+}
+
+.detailPage.project-meme-tavern .projectBuildHeader,
+.detailPage.project-meme-tavern .projectBuildCard {
+  position: relative;
+  z-index: 2;
+}
+
+.detailPage.project-meme-tavern .projectBuildHeader h2 {
+  text-shadow: 0 18px 70px rgba(255, 170, 74, .18);
+}
+
+.detailPage.project-meme-tavern .projectBuildCard {
+  transform-origin: center top;
+  animation: tavernBuildCardPop .75s cubic-bezier(.16, 1, .3, 1) .12s both;
+}
+
+.detailPage.project-meme-tavern .projectBuildPreview {
+  background-position: center;
+  transform: translateZ(0);
+}
+
+.detailPage.project-meme-tavern .projectBuildPreview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 70% 20%, rgba(255, 216, 114, .18), transparent 32%),
+    linear-gradient(135deg, transparent, rgba(255,255,255,.08), transparent);
+  opacity: .75;
+}
+
+/* Мини-предметы на самой карточке билда */
+.detailPage.project-meme-tavern .projectBuildInfo::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  top: 18px;
+  width: 160px;
+  height: 110px;
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    url("/images/tavern-items/CARD_041_amogus_jelly.jpeg"),
+    url("/images/tavern-items/CARD_032_wild_cucumber.jpeg");
+  background-repeat: no-repeat;
+  background-size: 70px 70px, 86px 86px;
+  background-position: 8px 28px, 86px 0;
+  transform: rotate(7deg);
+  animation: tavernSmallItemsWiggle 5s ease-in-out infinite;
+}
+
+/* Для других проектов блок билда остаётся как был */
+.projectBuildBlock {
+  isolation: isolate;
+}
+
+@keyframes tavernItemsFallLeft {
+  from {
+    transform: translate3d(0, -60px, 0) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(0, 320px, 0) rotate(6deg);
+  }
+}
+
+@keyframes tavernItemsFallRight {
+  from {
+    transform: translate3d(0, -80px, 0) rotate(5deg);
+  }
+  to {
+    transform: translate3d(0, 360px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes tavernTabsShine {
+  0%, 54% {
+    transform: translateX(-120%);
+  }
+  82%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes tavernBuildSceneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(.985);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes tavernBuildCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tavernBuildItemsFloat {
+  from {
+    transform: translate3d(-10px, 8px, 0) rotate(-1deg);
+  }
+  to {
+    transform: translate3d(12px, -12px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes tavernBuildBigShine {
+  0%, 58% {
+    transform: translateX(-120%);
+  }
+  88%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes tavernSmallItemsWiggle {
+  0%, 100% {
+    transform: rotate(7deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-3deg) translateY(-8px);
+  }
+}
+
+@media (max-width: 980px) {
+  .detailPage.project-meme-tavern::before,
+  .detailPage.project-meme-tavern::after {
+    opacity: .16;
+    width: 160px;
+  }
+
+  .detailPage.project-meme-tavern .projectBuildBlock {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .detailPage.project-meme-tavern::before,
+  .detailPage.project-meme-tavern::after {
+    display: none;
+  }
+
+  .detailPage.project-meme-tavern .projectBuildBlock {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .detailPage.project-meme-tavern .projectBuildBlock::before {
+    opacity: .10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailPage.project-meme-tavern::before,
+  .detailPage.project-meme-tavern::after,
+  .detailPage.project-meme-tavern .projectBuildBlock,
+  .detailPage.project-meme-tavern .projectBuildBlock::before,
+  .detailPage.project-meme-tavern .projectBuildBlock::after,
+  .detailPage.project-meme-tavern .projectBuildCard,
+  .detailPage.project-meme-tavern .projectBuildInfo::after {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ProHvost | WebGL демо</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+      <div id="unity-loading-bar" role="status" aria-live="polite">
+        <div class="loader-noise"></div>
+        <div class="loader-grid"></div>
+        <div class="loader-orbit loader-orbit-a"></div>
+        <div class="loader-orbit loader-orbit-b"></div>
+        <section class="loader-card" aria-label="Загрузка WebGL демо">
+          <div class="loader-topline">
+            <span>WEBGL ДЕМО</span>
+            <span id="loader-percent">0%</span>
+          </div>
+          <div class="loader-core" aria-hidden="true">
+            <div class="loader-ring"></div>
+            <div class="loader-ring loader-ring-inner"></div>
+            <div class="loader-diamond"></div>
+            <div class="loader-scan"></div>
+          </div>
+          <div class="loader-title">
+            <p>Сектор платформера</p>
+            <h1>ProHvost</h1>
+          </div>
+          <div id="unity-progress-bar-empty" aria-hidden="true">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+          <div class="loader-meta">
+            <span id="loader-status">Инициализация ядра</span>
+            <span>ПК-версия</span>
+          </div>
+          <div class="loader-steps" aria-hidden="true">
+            <span class="is-active">Сцена</span>
+            <span>Модули</span>
+            <span>Враги</span>
+            <span>Портал</span>
+          </div>
+          <p class="loader-hint">Загрузка может занять немного времени при первом запуске.</p>
+        </section>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <div id="unity-fullscreen-button" title="На весь экран"></div>
+        <div id="unity-build-title">ProHvost</div>
+      </div>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingBar = document.querySelector("#unity-loading-bar");
+      var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var loaderPercent = document.querySelector("#loader-percent");
+      var loaderStatus = document.querySelector("#loader-status");
+      var loaderSteps = document.querySelectorAll(".loader-steps span");
+      var loadingStatuses = [
+        "Инициализация ядра",
+        "Загрузка сцены",
+        "Подключение модулей",
+        "Подготовка врагов",
+        "Открытие портала"
+      ];
+
+      function setLoadingProgress(progress) {
+        var value = Math.max(0, Math.min(1, progress || 0));
+        var percent = Math.round(value * 100);
+        var statusIndex = Math.min(loadingStatuses.length - 1, Math.floor(value * loadingStatuses.length));
+        var stepIndex = Math.min(loaderSteps.length - 1, Math.floor(value * loaderSteps.length));
+
+        if (progressBarFull)
+          progressBarFull.style.width = percent + "%";
+
+        if (loaderPercent)
+          loaderPercent.textContent = percent + "%";
+
+        if (loaderStatus)
+          loaderStatus.textContent = loadingStatuses[statusIndex];
+
+        Array.prototype.forEach.call(loaderSteps, function(step, index) {
+          step.classList.toggle("is-active", index <= stepIndex);
+        });
+      }
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+        }
+
+        var div = document.createElement("div");
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+
+        if (type == "error") {
+          div.className = "unity-message unity-message-error";
+        } else {
+          if (type == "warning")
+            div.className = "unity-message unity-message-warning";
+
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/RoboWebDemo4.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/RoboWebDemo4.data.br",
+        frameworkUrl: buildUrl + "/RoboWebDemo4.framework.js.br",
+        codeUrl: buildUrl + "/RoboWebDemo4.wasm.br",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "ProHvost",
+        productVersion: "0.1.0",
+        showBanner: unityShowBanner,
+      };
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        var meta = document.createElement("meta");
+        meta.name = "viewport";
+        meta.content = "width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes";
+        document.getElementsByTagName("head")[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+      } else {
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
+      }
+
+      var displayedProgress = 0;
+      var targetProgress = 0;
+      var progressTimer = 0;
+      var loaderStartedAt = Date.now();
+      var slowLoadTimer = 0;
+
+      function showLoadingScreen() {
+        if (!loadingBar)
+          return;
+
+        loadingBar.style.display = "grid";
+        loadingBar.classList.add("is-waiting");
+        setLoadingProgress(0.02);
+
+        progressTimer = window.setInterval(function() {
+          var elapsed = (Date.now() - loaderStartedAt) / 1000;
+          var fakeProgress = Math.min(0.86, 0.03 + (1 - Math.exp(-elapsed * 0.22)) * 0.83);
+          var nextProgress = Math.max(targetProgress, fakeProgress);
+
+          displayedProgress += (nextProgress - displayedProgress) * 0.08;
+          displayedProgress = Math.min(displayedProgress, 0.92);
+          setLoadingProgress(displayedProgress);
+        }, 100);
+
+        slowLoadTimer = window.setTimeout(function() {
+          if (document.body.classList.contains("unity-ready"))
+            return;
+
+          if (loaderStatus)
+            loaderStatus.textContent = "Загрузка занимает больше обычного";
+        }, 18000);
+      }
+
+      function updateUnityProgress(progress) {
+        targetProgress = Math.max(targetProgress, Math.max(0, Math.min(1, progress || 0)));
+        displayedProgress = Math.max(displayedProgress, targetProgress);
+
+        if (loadingBar && targetProgress > 0.04)
+          loadingBar.classList.remove("is-waiting");
+
+        setLoadingProgress(displayedProgress);
+      }
+
+      function finishLoading(unityInstance) {
+        window.clearInterval(progressTimer);
+        window.clearTimeout(slowLoadTimer);
+        displayedProgress = 1;
+        targetProgress = 1;
+        setLoadingProgress(1);
+
+        if (loadingBar) {
+          loadingBar.classList.remove("is-waiting");
+          loadingBar.classList.add("is-complete");
+        }
+
+        document.body.classList.add("unity-ready");
+        window.setTimeout(function() {
+          if (loadingBar)
+            loadingBar.style.display = "none";
+        }, 650);
+
+        var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+
+        if (fullscreenButton) {
+          fullscreenButton.onclick = function() {
+            unityInstance.SetFullscreen(1);
+          };
+        }
+      }
+
+      function failLoading(message) {
+        window.clearInterval(progressTimer);
+        window.clearTimeout(slowLoadTimer);
+
+        if (loadingBar) {
+          loadingBar.style.display = "grid";
+          loadingBar.classList.remove("is-complete", "is-waiting");
+          loadingBar.classList.add("has-error");
+        }
+
+        if (loaderStatus)
+          loaderStatus.textContent = message;
+
+        unityShowBanner(message + ". Проверьте, что билд открыт через веб-сервер и файлы .br отдаются с Content-Encoding: br.", "error");
+      }
+
+      showLoadingScreen();
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = function() {
+        if (typeof createUnityInstance !== "function") {
+          failLoading("Не найден загрузчик Unity");
+          return;
+        }
+
+        createUnityInstance(canvas, config, function(progress) {
+          updateUnityProgress(progress);
+        }).then(function(unityInstance) {
+          finishLoading(unityInstance);
+        }).catch(function(message) {
+          failLoading("Не удалось запустить демо");
+          console.error(message);
+        });
+      };
+      script.onerror = function() {
+        failLoading("Не удалось загрузить Unity loader");
+      };
+
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

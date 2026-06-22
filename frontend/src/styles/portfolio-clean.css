@@ -1,0 +1,143 @@
+/* === Clean one-background main page === */
+
+.mainOneBackground {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  background:
+    linear-gradient(90deg, rgba(5,6,13,.96), rgba(5,6,13,.64), rgba(5,6,13,.92)),
+    url("/backgrounds/main-bg.jpg") center / cover no-repeat;
+  transform: scale(1.03);
+  animation: mainBgBreath 24s ease-in-out infinite alternate;
+}
+
+.mainBackgroundOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: -19;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(215,155,66,.13), transparent 32%),
+    radial-gradient(circle at 78% 60%, rgba(110,231,255,.10), transparent 36%),
+    linear-gradient(to bottom, rgba(5,6,13,.25), #05060d 92%);
+}
+
+.portfolioMain {
+  background: transparent !important;
+}
+
+.hero,
+.section,
+.projectsSection,
+.technicalSection,
+.spotlightSection,
+.introSection {
+  background: transparent !important;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.introSection {
+  display: none !important;
+}
+
+.sectionBg,
+.projectsSection::before,
+.projectsSection::after,
+.technicalSection::before,
+.technicalSection::after,
+.spotlightSection::before,
+.spotlightSection::after {
+  display: none !important;
+}
+
+.cleanHero {
+  min-height: 94vh;
+}
+
+.cleanStage {
+  box-shadow:
+    0 40px 140px rgba(0,0,0,.58),
+    inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+.projectsSection,
+.technicalSection,
+.spotlightSection {
+  padding-top: clamp(76px, 8vw, 130px);
+  padding-bottom: clamp(76px, 8vw, 130px);
+}
+
+.projectsSection::marker,
+.technicalSection::marker {
+  display: none;
+}
+
+.cleanHead {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(145deg, rgba(8,10,18,.66), rgba(8,10,18,.28));
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  box-shadow: 0 22px 90px rgba(0,0,0,.24);
+}
+
+.projectCard,
+.spotlight,
+.glassPanel,
+.infoPanel {
+  background:
+    linear-gradient(145deg, rgba(10,12,22,.72), rgba(8,9,16,.46)) !important;
+  backdrop-filter: blur(16px) saturate(1.1);
+}
+
+.projectCard:hover {
+  background:
+    linear-gradient(145deg, rgba(14,16,28,.82), rgba(10,11,18,.58)) !important;
+}
+
+.section + .section {
+  margin-top: -1px;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: -120px 0 auto 0;
+  height: 220px;
+  z-index: -2;
+  background: linear-gradient(to bottom, rgba(5,6,13,0), rgba(5,6,13,.62), rgba(5,6,13,0));
+  pointer-events: none;
+}
+
+.heroText {
+  max-width: 760px;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.stageProject {
+  background: rgba(0,0,0,.34);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 28px;
+  padding: 20px;
+  backdrop-filter: blur(16px);
+}
+
+.nextProject {
+  display: none !important;
+}
+
+@keyframes mainBgBreath {
+  from {
+    transform: scale(1.03) translateY(0);
+    filter: brightness(.82) saturate(.95);
+  }
+  to {
+    transform: scale(1.1) translateY(-18px);
+    filter: brightness(1) saturate(1.12);
+  }
+}

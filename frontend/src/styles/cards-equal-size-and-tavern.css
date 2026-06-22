@@ -1,0 +1,151 @@
+/* Meme Tavern image + equal-size game cards fix */
+
+/* карточки в секции игр: одинаковая высота, аккуратно влезают */
+.projectGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
+  gap: 26px !important;
+  align-items: stretch !important;
+}
+
+.projectCard {
+  min-height: 740px !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.projectCard.compactCard {
+  min-height: 560px !important;
+}
+
+.projectMedia {
+  height: 300px !important;
+  min-height: 300px !important;
+  flex: 0 0 300px !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.projectBody {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  min-height: 0 !important;
+}
+
+.projectTop {
+  align-items: flex-start !important;
+  gap: 14px !important;
+}
+
+.projectTitleRow {
+  min-width: 0 !important;
+}
+
+.projectSubtitle {
+  min-height: 42px !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.projectTitleRow h3,
+.projectBody h3 {
+  min-height: 78px !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.projectDescription {
+  min-height: 82px !important;
+  max-height: 82px !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.roleStrip {
+  min-height: 58px !important;
+  max-height: 74px !important;
+  overflow: hidden !important;
+}
+
+.roleStrip span {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.tags {
+  min-height: 88px !important;
+  max-height: 88px !important;
+  overflow: hidden !important;
+  align-content: flex-start !important;
+}
+
+.projectLinks {
+  margin-top: auto !important;
+  min-height: 54px !important;
+  align-items: flex-end !important;
+}
+
+/* чтобы вся сетка игр помещалась красивее на экране */
+.projectsSection {
+  padding-top: 58px !important;
+}
+
+.projectsSection .sectionHead {
+  margin-bottom: 28px !important;
+}
+
+.projectsSection .sectionHead h2 {
+  font-size: clamp(44px, 6vw, 76px) !important;
+}
+
+/* более весёлая таверна везде, где проект использует cover */
+.project-meme-tavern,
+[data-project-id="meme-tavern"] {
+  --project-bg: url("/images/portfolio/meme-tavern-fun-card-bg.jpg") !important;
+}
+
+/* Если у тебя включён режим одной витрины — не ломаем его */
+.oneShowcaseCard.project-meme-tavern::before,
+.premiumSpotlightCard.project-meme-tavern::before,
+.spotlight.project-meme-tavern::before {
+  background-image: url("/images/portfolio/meme-tavern-fun-card-bg.jpg") !important;
+}
+
+/* маленькие экраны */
+@media (max-width: 900px) {
+  .projectGrid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .projectCard {
+    min-height: auto !important;
+  }
+
+  .projectMedia {
+    height: 250px !important;
+    min-height: 250px !important;
+    flex-basis: 250px !important;
+  }
+
+  .projectTitleRow h3,
+  .projectBody h3,
+  .projectSubtitle,
+  .projectDescription,
+  .roleStrip,
+  .tags {
+    min-height: auto !important;
+    max-height: none !important;
+  }
+}

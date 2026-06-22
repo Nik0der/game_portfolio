@@ -1,0 +1,33 @@
+
+/* Forest survival project visuals */
+
+.theme-forest {
+  --localAccent: #d79b42;
+}
+
+.theme-forest .detailHeroBg {
+  background-image: url("/backgrounds/forest-survival-bg.jpg") !important;
+  filter: brightness(.68) contrast(1.08) saturate(.9);
+}
+
+.theme-forest .shadowAlphaBg,
+.theme-forest .genericIntroBg {
+  background-image: url("/backgrounds/forest-survival-bg.jpg") !important;
+}
+
+.theme-forest .projectMedia,
+.theme-forest .visualFrame,
+.theme-forest .presentationProjectImage {
+  background-position: center;
+}
+
+.theme-forest .statusBadge.prototype {
+  background: rgba(255, 180, 72, .15);
+  color: #ffd28a;
+  border-color: rgba(255, 180, 72, .28);
+}
+
+.theme-forest .roleStrip {
+  border-color: rgba(215, 155, 66, .18);
+  background: rgba(215, 155, 66, .08);
+}

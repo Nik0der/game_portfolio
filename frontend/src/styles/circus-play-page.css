@@ -1,0 +1,258 @@
+/* Digital Circus image + play page */
+
+.project-digital-circus-clicker,
+[data-project-id="digital-circus-clicker"] {
+  --project-bg: url("/images/portfolio/digital-circus-card-bg.jpg") !important;
+}
+
+.project-digital-circus-clicker::before,
+[data-project-id="digital-circus-clicker"]::before {
+  background-image: url("/images/portfolio/digital-circus-card-bg.jpg") !important;
+  background-position: center !important;
+}
+
+.project-digital-circus-clicker .finalFloatingImage,
+.project-digital-circus-clicker .floatingArtImage,
+[data-project-id="digital-circus-clicker"] .finalFloatingImage,
+[data-project-id="digital-circus-clicker"] .floatingArtImage {
+  background-image: url("/images/portfolio/digital-circus-preview.jpg") !important;
+  background-position: center !important;
+}
+
+.circusPlayPage {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 28px min(5vw, 72px) 72px;
+  color: #fff;
+  background: #07040f;
+}
+
+.circusPlayBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(90deg, rgba(5, 3, 14, .96), rgba(8, 4, 20, .7), rgba(8, 4, 20, .55)),
+    radial-gradient(circle at 78% 20%, rgba(255, 85, 210, .24), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(255, 190, 40, .16), transparent 34%),
+    url("/images/portfolio/digital-circus-card-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  animation: circusBgDrift 18s ease-in-out infinite;
+}
+
+.circusPlayPage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.circusPlayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 44px;
+}
+
+.circusBack,
+.circusStatus {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  border-radius: 999px;
+  color: rgba(255,255,255,.86);
+  text-decoration: none;
+  background: rgba(8, 10, 24, .62);
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(14px);
+  font-weight: 800;
+}
+
+.circusPlayHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 660px);
+  align-items: center;
+  gap: 56px;
+  min-height: 560px;
+}
+
+.circusPlayText { max-width: 800px; }
+
+.circusPlayText h1 {
+  margin: 0;
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: .88;
+  letter-spacing: -.08em;
+  text-shadow: 0 28px 90px rgba(0,0,0,.68);
+}
+
+.circusPlayText p {
+  margin: 26px 0 0;
+  max-width: 720px;
+  color: rgba(242,244,255,.82);
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.45;
+}
+
+.circusPlayActions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.circusDemoButton { animation: circusButtonPulse 2.6s ease-in-out infinite; }
+
+.circusPlayPoster {
+  position: relative;
+  height: 430px;
+  perspective: 1000px;
+}
+
+.circusPosterImage {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  background-image: url("/images/portfolio/digital-circus-card-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    0 42px 140px rgba(0,0,0,.58),
+    0 0 80px rgba(255, 50, 190, .22),
+    inset 0 1px 0 rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.16);
+  animation: circusPosterFloat 7s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.circusPosterImage::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.15), transparent 60%);
+  animation: circusShine 5.6s ease-in-out infinite;
+}
+
+.circusPosterGlow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -24px;
+  height: 70px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.7);
+  filter: blur(28px);
+  z-index: -1;
+}
+
+.circusFeatureGrid {
+  margin-top: 54px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.circusFeatureCard {
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(9, 11, 25, .68);
+  border: 1px solid rgba(255,255,255,.13);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.28);
+}
+
+.circusFeatureCard div {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 198, 55, .22), rgba(255, 68, 211, .16));
+  color: #ffd56a;
+}
+
+.circusFeatureCard h3 { margin: 16px 0 8px; font-size: 22px; }
+.circusFeatureCard p { margin: 0; color: rgba(235,239,255,.72); line-height: 1.45; }
+
+.circusBuildFrame {
+  margin-top: 34px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(5, 7, 16, .72);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 28px 100px rgba(0,0,0,.36);
+}
+
+.circusBuildTop {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  background: rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.circusBuildTop span {
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.35);
+}
+
+.circusBuildTop b { margin-left: 8px; color: rgba(255,255,255,.76); }
+
+.circusBuildPlaceholder {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 42px;
+}
+
+.circusBuildPlaceholder h2 {
+  margin: 16px 0 10px;
+  font-size: clamp(32px, 4vw, 56px);
+  letter-spacing: -.05em;
+}
+
+.circusBuildPlaceholder p { margin: 0; color: rgba(235,239,255,.72); line-height: 1.55; }
+.circusBuildPlaceholder code { color: #ffd56a; }
+
+@keyframes circusBgDrift {
+  0%, 100% { transform: scale(1.04) translate3d(0,0,0); }
+  50% { transform: scale(1.09) translate3d(-16px,-8px,0); }
+}
+
+@keyframes circusPosterFloat {
+  0%, 100% { transform: translateY(0) rotateY(-6deg) rotateZ(-.4deg); }
+  50% { transform: translateY(-14px) rotateY(-2deg) rotateZ(.5deg); }
+}
+
+@keyframes circusShine {
+  0%, 36% { transform: translateX(-70%) rotate(8deg); opacity: 0; }
+  48% { opacity: .8; }
+  64% { transform: translateX(70%) rotate(8deg); opacity: 0; }
+  100% { transform: translateX(70%) rotate(8deg); opacity: 0; }
+}
+
+@keyframes circusButtonPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 200, 70, 0); }
+  50% { box-shadow: 0 0 34px rgba(255, 200, 70, .22), 0 0 80px rgba(255, 60, 210, .12); }
+}
+
+@media (max-width: 1000px) {
+  .circusPlayHero, .circusFeatureGrid { grid-template-columns: 1fr; }
+  .circusPlayPoster { height: 320px; }
+}
+
+@media (max-width: 640px) {
+  .circusPlayPage { padding: 20px 16px 44px; }
+  .circusPlayHeader { flex-direction: column; align-items: flex-start; }
+  .circusPlayPoster { height: 240px; }
+}

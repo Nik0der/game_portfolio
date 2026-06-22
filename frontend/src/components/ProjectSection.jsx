@@ -1,0 +1,2 @@
+import ProjectCard from "./ProjectCard";
+export default function ProjectSection({ projects = [], compact = false, onSelect, onOpenVideo }) { if (!projects.length) return <div className="emptyProjects"><p>Проекты для этого фильтра не найдены.</p></div>; return <div className={`projectGrid ${compact ? "compactGrid" : ""}`}>{projects.map(project => <ProjectCard key={project.id} project={project} compact={compact} onSelect={onSelect} onOpenVideo={onOpenVideo} />)}</div>; }

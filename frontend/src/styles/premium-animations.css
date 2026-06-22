@@ -1,0 +1,298 @@
+/* Premium animations patch */
+
+/* smooth reveal for main sections */
+.section {
+  animation: sectionSoftReveal .75s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 22%;
+}
+
+@supports not (animation-timeline: view()) {
+  .section {
+    animation: none;
+  }
+}
+
+/* Hero floating cards */
+.animatedHeroVisual {
+  overflow: visible !important;
+}
+
+.heroFloatCard {
+  position: absolute;
+  z-index: 4;
+  width: 190px;
+  padding: 15px 16px;
+  border-radius: 20px;
+  background: rgba(6, 9, 20, .68);
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 72px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.heroFloatCard span {
+  display: inline-flex;
+  margin-bottom: 7px;
+  color: #ffcd6d;
+  font-weight: 950;
+  font-size: 13px;
+}
+
+.heroFloatCard b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.heroFloatCard small {
+  display: block;
+  margin-top: 5px;
+  color: rgba(230,238,255,.68);
+  font-weight: 700;
+}
+
+.cardNav {
+  top: 34px;
+  left: -44px;
+}
+
+.cardPlatformer {
+  right: -34px;
+  top: 170px;
+}
+
+.cardTech {
+  left: 36px;
+  bottom: 34px;
+}
+
+/* project transition polish */
+.finalShowcaseCard::before {
+  will-change: transform, filter;
+  animation: finalBgBreath 14s ease-in-out infinite, backgroundSlowShift 22s ease-in-out infinite !important;
+}
+
+.finalShowcaseInner {
+  will-change: opacity, transform, filter;
+}
+
+.finalShowcaseText {
+  animation: textSubtleFloat 7s ease-in-out infinite;
+}
+
+/* right floating art: stronger premium movement */
+.finalFloatingArt {
+  will-change: transform;
+}
+
+.finalFloatingImage {
+  will-change: transform, filter;
+  transition: box-shadow .25s ease, filter .25s ease;
+}
+
+.finalShowcaseCard:hover .finalFloatingImage {
+  filter: saturate(1.08) brightness(1.05);
+  box-shadow:
+    0 44px 130px rgba(0,0,0,.58),
+    0 0 92px rgba(105,218,255,.16) !important;
+}
+
+.finalShowcaseCard:hover .finalFloatingBadges span {
+  transform: translateY(-2px);
+}
+
+/* active tab progress line */
+.finalProjectNav button,
+.oneProjectNav button,
+.premiumProjectNav button {
+  position: relative;
+}
+
+.projectTabProgress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #ffb83a, #fff0a6);
+  transform-origin: left;
+  animation: tabProgressFill 7.4s linear forwards;
+  box-shadow: 0 0 18px rgba(255,190,72,.55);
+}
+
+.finalProjectNav button.active,
+.oneProjectNav button.active,
+.premiumProjectNav button.active {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 202, 86, .9),
+    0 16px 42px rgba(0,0,0,.22);
+}
+
+.finalProjectNav button.active img,
+.oneProjectNav button.active img,
+.premiumProjectNav button.active img {
+  transform: scale(1.12);
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+}
+
+.finalProjectNav button img,
+.oneProjectNav button img,
+.premiumProjectNav button img {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+/* pulsing play demo button only */
+.finalPlayButton,
+.onePlayButton,
+.premiumPlayButton,
+.playDemoLink {
+  position: relative;
+  overflow: hidden;
+  animation: demoButtonPulse 2.8s ease-in-out infinite;
+}
+
+.finalPlayButton::after,
+.onePlayButton::after,
+.premiumPlayButton::after,
+.playDemoLink::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.14), transparent 62%);
+  transform: translateX(-70%) rotate(8deg);
+  animation: buttonShine 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* nicer hover for main buttons */
+.btn {
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease,
+    background .22s ease !important;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* builds/cards soft reveal if present */
+.buildCardsGrid > *,
+.skills > *,
+.contactBox,
+.contactBoxPolished {
+  animation: cardRise .7s ease both;
+}
+
+/* keyframes */
+@keyframes tabProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes demoButtonPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(255, 204, 96, 0);
+  }
+
+  50% {
+    box-shadow:
+      0 0 24px rgba(255, 204, 96, .18),
+      0 0 52px rgba(105, 218, 255, .08);
+  }
+}
+
+@keyframes buttonShine {
+  0%, 42% {
+    transform: translateX(-70%) rotate(8deg);
+    opacity: 0;
+  }
+
+  52% {
+    opacity: .9;
+  }
+
+  68% {
+    transform: translateX(70%) rotate(8deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(70%) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes backgroundSlowShift {
+  0%, 100% {
+    background-position: center center;
+  }
+
+  50% {
+    background-position: 54% 48%;
+  }
+}
+
+@keyframes textSubtleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes sectionSoftReveal {
+  from {
+    opacity: .01;
+    transform: translateY(38px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* keep it calmer on small screens */
+@media (max-width: 1100px) {
+  .heroFloatCard {
+    display: none;
+  }
+
+  .finalShowcaseText {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

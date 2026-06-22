@@ -1,0 +1,76 @@
+/* === BACKGROUNDS PATCH === */
+/* Добавляет более заметные фоновые картинки в секции проектов */
+
+.projectsSection,
+.technicalSection {
+  position: relative;
+  overflow: hidden;
+}
+
+.projectsSection::before,
+.technicalSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-size: cover;
+  background-position: center;
+  opacity: .65;
+  transform: scale(1.04);
+  animation: sectionBgBreath 18s ease-in-out infinite alternate;
+}
+
+.projectsSection::before {
+  background-image: url("/backgrounds/projects-bg.jpg");
+}
+
+.technicalSection::before {
+  background-image: url("/backgrounds/technical-bg.jpg");
+}
+
+.projectsSection::after,
+.technicalSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255,255,255,.08), transparent 28%),
+    linear-gradient(to bottom, rgba(5,6,13,.92), rgba(5,6,13,.70), rgba(5,6,13,.94));
+  pointer-events: none;
+}
+
+/* Старый .sectionBg оставляем, но делаем мягче, чтобы не конфликтовал */
+.sectionBg {
+  opacity: .28;
+}
+
+/* На карточках усиливаем читаемость поверх новых фонов */
+.projectCard {
+  background:
+    linear-gradient(145deg, rgba(12,14,26,.82), rgba(12,14,26,.54)) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Обложка циркового кликера теперь будет показываться из файла */
+.theme-circus .projectMedia,
+.theme-circus .visualFrame,
+.theme-circus .heroCover {
+  background-position: center;
+}
+
+/* Лёгкий вау-эффект секций */
+.sectionHead h2 {
+  text-shadow: 0 18px 70px rgba(0,0,0,.55);
+}
+
+@keyframes sectionBgBreath {
+  from {
+    transform: scale(1.04) translateY(0);
+    filter: saturate(1) brightness(.92);
+  }
+  to {
+    transform: scale(1.09) translateY(-18px);
+    filter: saturate(1.12) brightness(1);
+  }
+}

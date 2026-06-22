@@ -1,0 +1,77 @@
+
+/* Project card background polish and readable overlays */
+
+.projectSlide,
+.projectShowcase,
+.projectHeroCard,
+.featuredProject,
+.carouselProject,
+.projectSpotlight,
+.projectCardLarge {
+  position: relative;
+  overflow: hidden;
+}
+
+.projectSlide::before,
+.projectShowcase::before,
+.projectHeroCard::before,
+.featuredProject::before,
+.carouselProject::before,
+.projectSpotlight::before,
+.projectCardLarge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 7, 14, .96) 0%, rgba(5, 7, 14, .82) 38%, rgba(5, 7, 14, .42) 100%),
+    var(--project-bg, none);
+  background-size: cover;
+  background-position: center;
+  opacity: .92;
+  pointer-events: none;
+}
+
+.projectSlide > *,
+.projectShowcase > *,
+.projectHeroCard > *,
+.featuredProject > *,
+.carouselProject > *,
+.projectSpotlight > *,
+.projectCardLarge > * {
+  position: relative;
+  z-index: 1;
+}
+
+.projectMedia img,
+.projectPreview img,
+.projectImage img,
+.projectCardImage img {
+  object-fit: cover;
+  filter: saturate(1.08) contrast(1.05);
+}
+
+.projectMedia,
+.projectPreview,
+.projectImage,
+.projectCardImage {
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0,0,0,.36);
+}
+
+.buildsSection table,
+.buildsTable,
+.emptyBuildsMessage {
+  display: none !important;
+}
+
+.buildCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.visualUpgradeNote {
+  color: rgba(239, 244, 255, .68);
+}

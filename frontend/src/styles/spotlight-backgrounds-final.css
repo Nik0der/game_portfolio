@@ -1,0 +1,138 @@
+/* Final fix: project backgrounds on the BIG carousel card */
+
+.spotlightWithProjectBg {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background: rgba(4, 6, 14, .72) !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  box-shadow: 0 34px 120px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+.spotlightWithProjectBg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: var(--project-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .9;
+  transform: scale(1.02);
+}
+
+.spotlightWithProjectBg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(3, 5, 12, .98) 0%, rgba(3, 5, 12, .9) 35%, rgba(3, 5, 12, .55) 65%, rgba(3, 5, 12, .38) 100%),
+    radial-gradient(circle at 77% 34%, rgba(95, 180, 255, .18), transparent 32%),
+    radial-gradient(circle at 86% 75%, rgba(255, 186, 80, .12), transparent 26%);
+  pointer-events: none;
+}
+
+.spotlightWithProjectBg .spotlightContent {
+  min-height: 620px;
+  padding: 64px 64px 34px;
+}
+
+.spotlightWithProjectBg .spotlightInfo {
+  max-width: 720px;
+  padding: 10px 0;
+}
+
+.spotlightWithProjectBg .spotlightInfo h3 {
+  max-width: 760px;
+  text-shadow: 0 16px 50px rgba(0,0,0,.55);
+}
+
+.spotlightWithProjectBg .spotlightInfo > p {
+  max-width: 760px;
+  color: rgba(232, 238, 255, .82);
+  text-shadow: 0 8px 34px rgba(0,0,0,.55);
+}
+
+.spotlightWithProjectBg .largeRole {
+  backdrop-filter: blur(18px);
+  background: rgba(9, 12, 22, .72);
+  border-color: rgba(255, 211, 135, .22);
+}
+
+.spotlightWithProjectBg .tags span {
+  background: rgba(13, 17, 30, .72);
+  border-color: rgba(255,255,255,.15);
+  backdrop-filter: blur(12px);
+}
+
+.spotlightWithProjectBg .projectLink {
+  background: rgba(13, 17, 30, .72);
+  border-color: rgba(255,255,255,.16);
+  backdrop-filter: blur(14px);
+}
+
+.spotlightWithProjectBg .playDemoLink {
+  background: linear-gradient(135deg, rgba(255, 191, 72, .95), rgba(255, 225, 116, .88));
+  border-color: rgba(255, 231, 156, .55);
+  color: #120d03;
+  box-shadow: 0 16px 48px rgba(255, 184, 56, .2);
+}
+
+.spotlightWithProjectBg .upgradedSpotlightVisual {
+  display: none !important;
+}
+
+.spotlightWithProjectBg .carouselProgress {
+  position: relative;
+  background: rgba(3, 5, 12, .62);
+  border-top: 1px solid rgba(255,255,255,.11);
+  backdrop-filter: blur(18px);
+}
+
+.spotlightWithProjectBg .carouselProgress button {
+  min-height: 86px;
+  background: rgba(255,255,255,.025);
+}
+
+.spotlightWithProjectBg .carouselProgress button.active {
+  background: rgba(255,255,255,.11);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09);
+}
+
+/* Individual background positioning */
+.project-shadow-of-the-nav::before {
+  background-position: center right !important;
+}
+
+.project-forest-survival-prototype::before {
+  background-position: center right !important;
+}
+
+.project-meme-tavern::before {
+  background-position: center right !important;
+}
+
+.project-pc-platformer::before {
+  background-position: center center !important;
+}
+
+.project-digital-circus-clicker::before {
+  background-position: center right !important;
+}
+
+@media (max-width: 900px) {
+  .spotlightWithProjectBg .spotlightContent {
+    min-height: auto;
+    padding: 38px 24px 26px;
+  }
+
+  .spotlightWithProjectBg .spotlightInfo h3 {
+    font-size: clamp(42px, 13vw, 74px);
+  }
+
+  .spotlightWithProjectBg .carouselProgress {
+    grid-template-columns: 1fr;
+  }
+}

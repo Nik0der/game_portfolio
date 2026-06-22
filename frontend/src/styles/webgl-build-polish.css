@@ -1,0 +1,29 @@
+/* WebGL build polish */
+
+.playBuildButton,
+.projectLink.play,
+.projectLink[href*="/builds/platformer-webgl"],
+.buildLink[href*="/builds/platformer-webgl"] {
+  background: linear-gradient(135deg, rgba(68, 220, 140, .2), rgba(110, 231, 255, .16));
+  border-color: rgba(110, 231, 255, .32);
+  color: #f7fffb;
+  box-shadow: 0 0 28px rgba(68, 220, 140, .08);
+}
+
+.statusBadge.playable {
+  background: rgba(68, 220, 140, .14);
+  border-color: rgba(68, 220, 140, .26);
+  color: #aaffca;
+}
+
+.webglReadyNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(68, 220, 140, .22);
+  background: rgba(68, 220, 140, .08);
+  color: #b8ffd2;
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}

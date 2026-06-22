@@ -1,0 +1,514 @@
+/* === Thematic project transitions === */
+
+.genericProjectIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  background: #05060d;
+  pointer-events: none;
+  animation: genericIntroFade 2.6s ease forwards;
+}
+
+.genericIntroBg {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.55) saturate(1.2) blur(2px);
+  transform: scale(1.14);
+  animation: genericBgZoom 2.6s cubic-bezier(.16,.8,.2,1) forwards;
+}
+
+.genericIntroGrid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 49%, rgba(255,255,255,.18) 50%, transparent 51%),
+    linear-gradient(0deg, transparent 0 49%, rgba(255,255,255,.14) 50%, transparent 51%),
+    radial-gradient(circle at 50% 50%, transparent 0 20%, rgba(0,0,0,.62) 58%, #000 100%);
+  background-size: 90px 90px, 90px 90px, cover;
+  opacity: .28;
+  animation: gridRush 2.6s ease forwards;
+}
+
+.genericIntroOrb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(46vw, 520px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, var(--localAccent), transparent 62%);
+  filter: blur(12px);
+  opacity: .42;
+  animation: orbPulse 2.6s ease forwards;
+}
+
+.genericIntroIcon {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: clamp(120px, 16vw, 230px);
+  height: clamp(120px, 16vw, 230px);
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  border-radius: 42px;
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: 0 30px 110px rgba(0,0,0,.7);
+  animation: iconEnter 2.6s ease forwards;
+}
+
+.genericIntroText {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 30px rgba(0,0,0,.9);
+  animation: genericTextMove 2.6s ease forwards;
+}
+
+.genericIntroText span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: var(--localAccent);
+  font-weight: 950;
+}
+
+.genericIntroText b {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(34px, 6vw, 88px);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+/* Meme Tavern */
+.theme-tavern.genericProjectIntro .genericIntroGrid {
+  background-size: 120px 120px;
+  opacity: .18;
+}
+
+.theme-tavern .genericIntroOrb {
+  background: radial-gradient(circle, #f7b733, #7a2cff 38%, transparent 68%);
+}
+
+/* Platformer */
+.theme-platformer .genericIntroGrid {
+  opacity: .42;
+  background-size: 64px 64px, 64px 64px, cover;
+}
+
+.theme-platformer .genericIntroOrb {
+  background: radial-gradient(circle, #ff8a1f, #6ee7ff 42%, transparent 68%);
+}
+
+/* Circus */
+.theme-circus .genericIntroBg {
+  filter: brightness(.78) saturate(1.42) blur(1px);
+}
+
+.theme-circus .genericIntroOrb {
+  background: radial-gradient(circle, #ffd43b, #ff3fd7 42%, transparent 70%);
+}
+
+/* Tech */
+.theme-heatmap .genericIntroOrb,
+.theme-data .genericIntroOrb {
+  background: radial-gradient(circle, #6ee7ff, #31d07f 42%, transparent 70%);
+}
+
+/* Shadows of the Nav cinematic transition */
+.shadowTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  background: #010204;
+  pointer-events: none;
+  animation: shadowSceneFadeOut 5.2s ease forwards;
+}
+
+.shadowBg {
+  position: absolute;
+  inset: -5%;
+  background-image:
+    linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,.78)),
+    url("/transitions/shadow/forest-entry-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.06);
+  animation: forestPushIn 5.2s cubic-bezier(.16,.8,.2,1) forwards;
+}
+
+.shadowTunnel {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 56%, transparent 0 16%, rgba(0,0,0,.15) 26%, rgba(0,0,0,.72) 74%, #000 100%),
+    radial-gradient(circle at 50% 45%, rgba(83,117,134,.12), transparent 34%);
+  animation: tunnelPulse 5.2s ease forwards;
+}
+
+.shadowTree {
+  position: absolute;
+  top: -12vh;
+  height: 124vh;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(.44) contrast(1.24) saturate(.78) drop-shadow(0 0 26px rgba(0,0,0,.9));
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+.treeLeftOne {
+  left: -18vw;
+  animation: treeRushLeftOne 2.6s cubic-bezier(.12,.78,.18,1) forwards;
+}
+
+.treeRightOne {
+  right: -18vw;
+  animation: treeRushRightOne 2.6s cubic-bezier(.12,.78,.18,1) forwards;
+}
+
+.treeLeftTwo {
+  left: -34vw;
+  opacity: 0;
+  transform: scale(1.35);
+  animation: treeRushLeftTwo 3.2s cubic-bezier(.12,.78,.18,1) .95s forwards;
+}
+
+.treeRightTwo {
+  right: -34vw;
+  opacity: 0;
+  transform: scale(1.35);
+  animation: treeRushRightTwo 3.2s cubic-bezier(.12,.78,.18,1) 1.08s forwards;
+}
+
+.shadowFog {
+  position: absolute;
+  left: 50%;
+  bottom: -12vh;
+  width: 120vw;
+  height: auto;
+  opacity: .58;
+  mix-blend-mode: screen;
+  filter: blur(1px) saturate(.85);
+  transform: translateX(-50%);
+  will-change: transform, opacity;
+}
+
+.fogBack {
+  opacity: .3;
+  animation: fogDriftBack 5.2s ease forwards;
+}
+
+.fogFront {
+  opacity: .62;
+  transform: translateX(-50%) scale(1.25);
+  animation: fogDriftFront 5.2s ease forwards;
+}
+
+.shadowCreature {
+  position: absolute;
+  pointer-events: none;
+  filter: brightness(.44) contrast(1.24) saturate(.78) drop-shadow(0 0 34px rgba(0,0,0,.9));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.opletayIntro {
+  height: 92vh;
+  left: 2vw;
+  bottom: -4vh;
+  animation: creatureFlashLeft 5.2s ease forwards;
+}
+
+.navkaIntro {
+  height: 78vh;
+  right: 5vw;
+  bottom: -4vh;
+  filter: brightness(.7) contrast(1.08) saturate(.72) drop-shadow(0 0 40px rgba(65,115,140,.3));
+  animation: navkaGhost 5.2s ease forwards;
+}
+
+.molchalnikIntro {
+  height: 82vh;
+  left: 58vw;
+  bottom: -5vh;
+  filter: brightness(.42) contrast(1.18) drop-shadow(0 0 38px rgba(220,144,52,.14));
+  animation: molchalnikAppear 5.2s ease forwards;
+}
+
+.kolovertyshIntro {
+  position: absolute;
+  width: min(46vw, 680px);
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%) scale(.72);
+  opacity: 0;
+  filter: brightness(.75) contrast(1.14) drop-shadow(0 0 30px rgba(207,140,47,.18));
+  animation: kolovertyshPeek 5.2s ease forwards;
+}
+
+.shadowRunesIntro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: brightness(.72) saturate(.75);
+  animation: runesIntroFlash 5.2s ease forwards;
+}
+
+.shadowCutToHouse {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.24), rgba(0,0,0,.62)),
+    url("/transitions/shadow/clearing-house-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.16);
+  filter: blur(10px) brightness(.65);
+  animation: revealHouse 5.2s ease forwards;
+}
+
+.shadowIntroText {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 7vh, 78px);
+  transform: translateX(-50%);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: rgba(255,255,255,.82);
+  text-shadow: 0 0 24px rgba(0,0,0,.85);
+  animation: introTextMove 5.2s ease forwards;
+}
+
+.shadowIntroText span {
+  display: block;
+  color: #d6a45b;
+  font-size: clamp(13px, 1.3vw, 18px);
+  font-weight: 900;
+}
+
+.shadowIntroText b {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(24px, 4vw, 58px);
+  line-height: .9;
+  letter-spacing: -.02em;
+}
+
+.shadowRuneOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url("/transitions/shadow/ritual-symbols-overlay.png") center / cover no-repeat;
+  opacity: .18;
+  mix-blend-mode: screen;
+  animation: runeFloat 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.shadowWindowPulse {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    url("/transitions/shadow/house-window-glow-2.png") center / cover no-repeat,
+    url("/transitions/shadow/house-window-glow.png") center / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: .38;
+  filter: blur(.4px) saturate(1.2);
+  animation: windowPulseSoft 3.4s ease-in-out infinite;
+}
+
+.shadowDetailContent {
+  position: relative;
+}
+
+.shadowDetailContent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    linear-gradient(to bottom, #05060d 0%, rgba(5,6,13,.78) 16%, rgba(5,6,13,.88) 88%, #05060d 100%),
+    url("/transitions/shadow/nav-project-card-bg.jpg") center top / cover no-repeat;
+  opacity: .72;
+  pointer-events: none;
+  animation: shadowDeskBreath 18s ease-in-out infinite alternate;
+}
+
+/* Keyframes */
+@keyframes genericIntroFade {
+  0%, 82% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes genericBgZoom {
+  from { transform: scale(1.14); }
+  to { transform: scale(1.28); }
+}
+
+@keyframes gridRush {
+  from { background-position: 0 0, 0 0, center; }
+  to { background-position: 140px 140px, 140px 140px, center; }
+}
+
+@keyframes orbPulse {
+  0% { transform: translate(-50%, -50%) scale(.45); opacity: 0; }
+  32% { opacity: .62; }
+  72% { transform: translate(-50%, -50%) scale(1.1); opacity: .52; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+@keyframes iconEnter {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-10deg); filter: blur(12px); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); filter: blur(0); }
+  78% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); filter: blur(10px); }
+}
+
+@keyframes genericTextMove {
+  0% { opacity: 0; transform: translateX(-50%) translateY(24px); }
+  28% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  76% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-28px); }
+}
+
+@keyframes shadowSceneFadeOut {
+  0%, 86% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes forestPushIn {
+  0% { transform: scale(1.05) translateY(0); filter: brightness(.72) blur(0); }
+  45% { transform: scale(1.22) translateY(-1.5vh); filter: brightness(.62) blur(.3px); }
+  72% { transform: scale(1.42) translateY(-2.5vh); filter: brightness(.42) blur(1.5px); }
+  100% { transform: scale(1.58) translateY(-3vh); filter: brightness(.20) blur(3px); }
+}
+
+@keyframes tunnelPulse {
+  0% { opacity: .6; }
+  38% { opacity: .84; }
+  68% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes treeRushLeftOne {
+  0% { transform: translateX(0) scale(1.1); opacity: .2; filter: blur(5px) brightness(.28); }
+  18% { opacity: 1; }
+  60% { transform: translateX(36vw) scale(1.75); opacity: 1; filter: blur(1px) brightness(.38); }
+  100% { transform: translateX(-56vw) scale(2.8); opacity: 0; filter: blur(12px) brightness(.16); }
+}
+
+@keyframes treeRushRightOne {
+  0% { transform: translateX(0) scale(1.1); opacity: .2; filter: blur(5px) brightness(.28); }
+  18% { opacity: 1; }
+  60% { transform: translateX(-36vw) scale(1.75); opacity: 1; filter: blur(1px) brightness(.38); }
+  100% { transform: translateX(56vw) scale(2.8); opacity: 0; filter: blur(12px) brightness(.16); }
+}
+
+@keyframes treeRushLeftTwo {
+  0% { transform: translateX(-18vw) scale(1.4); opacity: 0; filter: blur(8px) brightness(.18); }
+  28% { opacity: .95; }
+  68% { transform: translateX(42vw) scale(2.45); opacity: 1; filter: blur(2px) brightness(.26); }
+  100% { transform: translateX(-62vw) scale(3.4); opacity: 0; filter: blur(15px) brightness(.08); }
+}
+
+@keyframes treeRushRightTwo {
+  0% { transform: translateX(18vw) scale(1.4); opacity: 0; filter: blur(8px) brightness(.18); }
+  28% { opacity: .95; }
+  68% { transform: translateX(-42vw) scale(2.45); opacity: 1; filter: blur(2px) brightness(.26); }
+  100% { transform: translateX(62vw) scale(3.4); opacity: 0; filter: blur(15px) brightness(.08); }
+}
+
+@keyframes fogDriftBack {
+  0% { transform: translateX(-55%) translateY(6vh) scale(1.1); opacity: .18; }
+  50% { transform: translateX(-47%) translateY(-4vh) scale(1.2); opacity: .42; }
+  100% { transform: translateX(-52%) translateY(-12vh) scale(1.46); opacity: .08; }
+}
+
+@keyframes fogDriftFront {
+  0% { transform: translateX(-48%) translateY(10vh) scale(1.25); opacity: .38; }
+  45% { transform: translateX(-54%) translateY(-5vh) scale(1.55); opacity: .82; }
+  100% { transform: translateX(-50%) translateY(-18vh) scale(1.9); opacity: .18; }
+}
+
+@keyframes creatureFlashLeft {
+  0%, 24% { opacity: 0; transform: translateX(-18vw) scale(.86); }
+  35% { opacity: .72; transform: translateX(2vw) scale(1); }
+  47% { opacity: .12; transform: translateX(7vw) scale(1.08); }
+  100% { opacity: 0; transform: translateX(-22vw) scale(1.35); }
+}
+
+@keyframes navkaGhost {
+  0%, 34% { opacity: 0; transform: translateX(12vw) translateY(2vh) scale(.9); }
+  48% { opacity: .62; transform: translateX(0) translateY(0) scale(1.02); }
+  58% { opacity: .18; transform: translateX(-2vw) translateY(-1vh) scale(1.06); }
+  100% { opacity: 0; transform: translateX(18vw) translateY(-2vh) scale(1.14); }
+}
+
+@keyframes molchalnikAppear {
+  0%, 46% { opacity: 0; transform: translateY(4vh) scale(.92); }
+  58% { opacity: .74; transform: translateY(0) scale(1); }
+  72% { opacity: .16; transform: translateY(-1vh) scale(1.04); }
+  100% { opacity: 0; transform: translateY(-3vh) scale(1.1); }
+}
+
+@keyframes kolovertyshPeek {
+  0%, 16% { opacity: 0; transform: translate(-50%, -48%) scale(.55); }
+  25% { opacity: .92; transform: translate(-50%, -50%) scale(.74); }
+  34% { opacity: .2; transform: translate(-50%, -50%) scale(.78); }
+  44% { opacity: .72; transform: translate(-50%, -50%) scale(.66); }
+  55%, 100% { opacity: 0; transform: translate(-50%, -52%) scale(.48); }
+}
+
+@keyframes runesIntroFlash {
+  0%, 52% { opacity: 0; transform: scale(1); }
+  62% { opacity: .26; transform: scale(1.02); }
+  77% { opacity: .08; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes revealHouse {
+  0%, 72% { opacity: 0; transform: scale(1.18); filter: blur(12px) brightness(.42); }
+  84% { opacity: 1; transform: scale(1.08); filter: blur(4px) brightness(.58); }
+  100% { opacity: 1; transform: scale(1.02); filter: blur(0) brightness(.82); }
+}
+
+@keyframes introTextMove {
+  0% { opacity: 0; transform: translateX(-50%) translateY(24px); }
+  16% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  58% { opacity: 1; }
+  80% { opacity: .15; transform: translateX(-50%) translateY(-18px) scale(.94); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-34px) scale(.9); }
+}
+
+@keyframes runeFloat {
+  from { transform: translateY(0) scale(1); opacity: .12; }
+  to { transform: translateY(-16px) scale(1.035); opacity: .24; }
+}
+
+@keyframes windowPulseSoft {
+  0%, 100% { opacity: .22; filter: blur(.4px) saturate(1.1) brightness(.9); }
+  50% { opacity: .58; filter: blur(1.3px) saturate(1.35) brightness(1.35); }
+}
+
+@keyframes shadowDeskBreath {
+  from { transform: scale(1.02); filter: brightness(.72) saturate(.9); }
+  to { transform: scale(1.08); filter: brightness(.9) saturate(1.06); }
+}

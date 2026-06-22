@@ -1,0 +1,536 @@
+/* FINAL PREMIUM STRUCTURE PATCH */
+
+/* Hide old duplicate project sections if some old code still leaves them */
+.projectsSection,
+.technicalSection,
+.presentationOverlay {
+  display: none !important;
+}
+
+/* HERO */
+.finalHero {
+  min-height: 760px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 560px);
+  align-items: center;
+  gap: 56px;
+  position: relative;
+}
+
+.finalHero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, rgba(3, 5, 12, .96), rgba(3, 5, 12, .74), rgba(3, 5, 12, .5)),
+    url("/images/portfolio/developer-desk-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: .55;
+  transform: scale(1.03);
+  animation: finalHeroDrift 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.finalHero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.finalHeroContent {
+  max-width: 1000px !important;
+}
+
+.finalHero .heroActions .btn {
+  min-height: 54px;
+}
+
+.finalHeroVisual {
+  position: relative;
+  height: 440px;
+  transform-style: preserve-3d;
+}
+
+.finalHeroVisualImage {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  background-image: url("/images/portfolio/developer-desk-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 40px 130px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+  overflow: hidden;
+}
+
+.finalHeroVisualImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.1), transparent 35%, rgba(0,0,0,.28)),
+    radial-gradient(circle at 70% 20%, rgba(108,220,255,.18), transparent 32%);
+}
+
+.finalHeroGlow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -28px;
+  height: 72px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.65);
+  filter: blur(28px);
+  z-index: -1;
+}
+
+/* SHOWCASE */
+.finalShowcaseSection {
+  padding-top: 26px !important;
+}
+
+.finalShowcaseTop {
+  width: min(1500px, calc(100% - 48px));
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.finalShowcaseTop h2 {
+  margin: 0;
+  font-size: clamp(50px, 6.2vw, 86px);
+  line-height: .9;
+  letter-spacing: -0.075em;
+}
+
+.finalShowcaseControls {
+  display: flex;
+  gap: 12px;
+}
+
+.finalShowcaseCard {
+  width: min(1500px, calc(100% - 48px));
+  height: 720px;
+  min-height: 720px;
+  max-height: 720px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(4, 6, 14, .74);
+  box-shadow: 0 42px 150px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+  transform-style: preserve-3d;
+}
+
+.finalShowcaseCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background-image: var(--project-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .92;
+  transform: scale(1.04) translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -8px), 0);
+  animation: finalBgBreath 14s ease-in-out infinite;
+}
+
+.finalShowcaseCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3,5,12,.99) 0%, rgba(3,5,12,.92) 35%, rgba(3,5,12,.58) 64%, rgba(3,5,12,.25) 100%),
+    radial-gradient(circle at 78% 35%, rgba(100,210,255,.11), transparent 34%),
+    radial-gradient(circle at 86% 74%, rgba(255,193,84,.09), transparent 28%);
+}
+
+.finalShowcaseInner {
+  height: 600px;
+  min-height: 600px;
+  max-height: 600px;
+  padding: 44px 72px 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 540px);
+  align-items: center;
+  gap: 46px;
+  overflow: visible;
+}
+
+.finalShowcaseText {
+  max-width: 680px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.finalBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.finalProjectIcon {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 18px 50px rgba(0,0,0,.42);
+}
+
+.finalShowcaseText h3 {
+  margin: 0;
+  font-size: clamp(54px, 5.6vw, 86px);
+  line-height: .92;
+  max-height: 170px;
+  letter-spacing: -0.075em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-shadow: 0 26px 86px rgba(0,0,0,.65);
+}
+
+.finalDescription {
+  margin: 20px 0 0;
+  max-width: 680px;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.42;
+  max-height: 92px;
+  color: rgba(232,238,255,.84);
+  text-shadow: 0 10px 38px rgba(0,0,0,.65);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.finalRole {
+  margin-top: 20px;
+  max-width: 660px;
+  min-height: 54px;
+  max-height: 62px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,213,145,.22);
+  background: rgba(9,12,22,.72);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.finalRole b {
+  color: #fff;
+  white-space: nowrap;
+}
+
+.finalRole span {
+  color: rgba(232,238,255,.82);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.finalTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+  max-height: 78px;
+  overflow: hidden;
+}
+
+.finalTags span {
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: rgba(245,248,255,.88);
+  background: rgba(13,17,30,.72);
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(12px);
+  font-weight: 750;
+  font-size: 13px;
+}
+
+.finalActions {
+  margin-top: 22px;
+  max-height: 58px;
+  min-height: 54px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  overflow: visible;
+}
+
+.finalActions .btn {
+  min-height: 48px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.finalPlayButton {
+  background: rgba(255,255,255,.08) !important;
+}
+
+.finalFloatingArt {
+  position: relative;
+  height: 420px;
+  min-height: 420px;
+  max-height: 420px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform-style: preserve-3d;
+  transform:
+    perspective(1000px)
+    rotateY(calc(-6deg + var(--mx, 0) * 3deg))
+    rotateX(calc(var(--my, 0) * -2deg))
+    translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px), 0);
+  transition: transform .16s ease-out;
+}
+
+.finalFloatingImage {
+  position: absolute;
+  inset: 0 0 54px 0;
+  border-radius: 26px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  box-shadow:
+    0 34px 100px rgba(0,0,0,.48),
+    0 0 70px rgba(105,218,255,.08);
+}
+
+.finalFloatingImage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.10), transparent 24%, transparent 80%, rgba(255,255,255,.04)),
+    linear-gradient(180deg, transparent 60%, rgba(0,0,0,.35));
+}
+
+.finalFloatingImage::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.12) 48%, transparent 60%);
+  transform: translateX(-55%) rotate(8deg);
+  animation: finalArtShine 6.7s ease-in-out infinite;
+}
+
+.finalFloatingShadow {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: -10px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.68);
+  filter: blur(24px);
+  z-index: -1;
+}
+
+.finalFloatingBadges {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+
+.finalFloatingBadges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(4, 7, 15, .72);
+  border: 1px solid rgba(255,255,255,.14);
+  color: rgba(245,248,255,.88);
+  font-weight: 850;
+  font-size: 13px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 34px rgba(0,0,0,.32);
+}
+
+.finalProjectNav {
+  height: 120px;
+  max-height: 120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border-top: 1px solid rgba(255,255,255,.09);
+  background: rgba(3,5,12,.66);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.finalProjectNav button {
+  height: 78px;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  color: rgba(234,238,255,.76);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.08);
+  cursor: pointer;
+  text-align: left;
+  transition: .22s ease;
+  overflow: hidden;
+}
+
+.finalProjectNav button:hover,
+.finalProjectNav button.active {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+.finalProjectNav button.active {
+  box-shadow: inset 0 3px 0 rgba(255, 202, 86, .9);
+}
+
+.finalProjectNav button span {
+  color: #ffce69;
+  font-weight: 950;
+  font-size: 19px;
+}
+
+.finalProjectNav button img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.finalProjectNav button b {
+  font-size: 15px;
+  line-height: 1.05;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-shadow-of-the-nav::before,
+.project-forest-survival-prototype::before {
+  background-position: center right !important;
+}
+
+.project-meme-tavern::before,
+.project-digital-circus-clicker::before {
+  background-position: center right !important;
+}
+
+.project-pc-platformer::before {
+  background-position: center center !important;
+}
+
+@keyframes finalHeroDrift {
+  0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
+  50% { transform: scale(1.08) translate3d(-14px, -7px, 0); }
+}
+
+@keyframes finalBgBreath {
+  0%, 100% { filter: saturate(1.04) brightness(.98); }
+  50% { filter: saturate(1.14) brightness(1.06); }
+}
+
+@keyframes finalArtShine {
+  0%, 36% { transform: translateX(-65%) rotate(8deg); opacity: 0; }
+  46% { opacity: .8; }
+  62% { transform: translateX(65%) rotate(8deg); opacity: 0; }
+  100% { transform: translateX(65%) rotate(8deg); opacity: 0; }
+}
+
+@media (max-width: 1100px) {
+  .finalHero {
+    grid-template-columns: 1fr;
+    min-height: auto !important;
+  }
+
+  .finalHeroVisual {
+    display: none;
+  }
+
+  .finalShowcaseCard {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+  }
+
+  .finalShowcaseInner {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+    grid-template-columns: 1fr;
+    padding: 34px 24px 24px;
+  }
+
+  .finalFloatingArt {
+    height: 330px;
+    min-height: 330px;
+    max-height: 330px;
+  }
+
+  .finalActions {
+    max-height: none;
+  }
+
+  .finalProjectNav {
+    height: auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .finalShowcaseCard,
+  .finalShowcaseTop {
+    width: min(100% - 24px, 1500px);
+  }
+
+  .finalShowcaseText h3 {
+    font-size: clamp(42px, 12vw, 68px);
+    max-height: none;
+  }
+
+  .finalFloatingArt {
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+  }
+
+  .finalFloatingImage {
+    inset: 0 0 46px 0;
+    border-radius: 20px;
+  }
+
+  .finalProjectNav {
+    grid-template-columns: 1fr;
+  }
+
+  .finalRole {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

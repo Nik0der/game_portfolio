@@ -1,0 +1,28 @@
+{
+  "id": "string",
+  "title": "string",
+  "subtitle": "string",
+  "category": "game | technical",
+  "priority": "number",
+  "status": "string",
+  "platforms": [
+    "string"
+  ],
+  "engine": "string",
+  "cover": "string",
+  "theme": "string",
+  "stack": [
+    "string"
+  ],
+  "description": "string",
+  "myRole": [
+    "string"
+  ],
+  "features": [
+    "string"
+  ],
+  "links": {
+    "itch": "string",
+    "github": "string"
+  }
+}

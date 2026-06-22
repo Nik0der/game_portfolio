@@ -1,0 +1,156 @@
+/* Floating game art instead of fake Mac/browser window */
+
+.floatingArtShowcase .floatingArtInner {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 560px) !important;
+  perspective: 1200px;
+}
+
+.floatingGameArt {
+  position: relative;
+  min-height: 430px;
+  transform-style: preserve-3d;
+  transform:
+    perspective(1000px)
+    rotateY(calc(-7deg + var(--mx, 0) * 3deg))
+    rotateX(calc(var(--my, 0) * -2deg))
+    translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px), 0);
+  transition: transform .16s ease-out;
+}
+
+.floatingArtImage {
+  position: absolute;
+  inset: 18px 0 58px 0;
+  border-radius: 34px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  box-shadow:
+    0 40px 120px rgba(0,0,0,.58),
+    0 0 80px rgba(105, 218, 255, .08),
+    inset 0 1px 0 rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.16);
+  transform-origin: center;
+}
+
+.floatingArtImage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.13), transparent 28%, transparent 70%, rgba(255,255,255,.06)),
+    radial-gradient(circle at 72% 18%, rgba(120,230,255,.18), transparent 28%),
+    linear-gradient(180deg, transparent 52%, rgba(0,0,0,.45));
+  pointer-events: none;
+}
+
+.floatingArtImage::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.12) 48%, transparent 60%);
+  transform: translateX(-55%) rotate(8deg);
+  animation: floatingArtShine 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.floatingArtShadow {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 14px;
+  height: 58px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.68);
+  filter: blur(24px);
+  z-index: -1;
+}
+
+.floatingArtBadges {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 42px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+
+.floatingArtBadges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(4, 7, 15, .68);
+  border: 1px solid rgba(255,255,255,.16);
+  color: rgba(245,248,255,.88);
+  font-weight: 850;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 34px rgba(0,0,0,.32);
+}
+
+.floatingArtShowcase:hover .floatingArtImage {
+  box-shadow:
+    0 46px 150px rgba(0,0,0,.66),
+    0 0 95px rgba(105, 218, 255, .14),
+    inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.onePreviewWrap,
+.premiumPreviewWrap,
+.premiumWindowTop,
+.oneWindowTop {
+  display: none !important;
+}
+
+@keyframes floatingArtShine {
+  0%, 36% {
+    transform: translateX(-65%) rotate(8deg);
+    opacity: 0;
+  }
+
+  46% {
+    opacity: .8;
+  }
+
+  62% {
+    transform: translateX(65%) rotate(8deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(65%) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .floatingArtShowcase .floatingArtInner {
+    grid-template-columns: 1fr !important;
+  }
+
+  .floatingGameArt {
+    min-height: 330px;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 700px) {
+  .floatingGameArt {
+    min-height: 260px;
+  }
+
+  .floatingArtImage {
+    inset: 8px 0 44px 0;
+    border-radius: 24px;
+  }
+
+  .floatingArtBadges {
+    left: 14px;
+    right: 14px;
+    bottom: 30px;
+    flex-wrap: wrap;
+  }
+}

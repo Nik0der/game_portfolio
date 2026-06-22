@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- Yandex Games SDK -->
+    <script src="/sdk.js"></script>
+
+    <style>
+        canvas:focus {
+            outline: none;
+        }
+
+        html, body {
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            overscroll-behavior: none;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            height: 100%;
+        }
+    </style>
+
+    <!-- Additional head modules -->
+
+</head>
+<body class="dark">
+
+    <div id="unity-container" class="unity-desktop">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+    </div>
+    <div id="loading-cover" style="display:none;">
+        <div class="loading-backdrop" aria-hidden="true"></div>
+        <div class="loading-vignette" aria-hidden="true"></div>
+        <div class="loading-grain" aria-hidden="true"></div>
+
+        <main id="unity-loading-bar" class="loading-layout" aria-live="polite">
+            <section class="loading-hero" aria-hidden="true">
+                <div class="hero-fallback">
+                    <div class="hero-table"></div>
+                    <div class="hero-card hero-card-a"></div>
+                    <div class="hero-card hero-card-b"></div>
+                    <div class="hero-card hero-card-c"></div>
+                </div>
+                <div class="spark spark-a"></div>
+                <div class="spark spark-b"></div>
+                <div class="spark spark-c"></div>
+            </section>
+
+            <section class="loading-panel">
+                <div id="unity-logo" class="brand-mark">
+                    <div class="brand-fallback">Meme Taverna</div>
+                </div>
+
+                <div class="loading-copy">
+                    <p class="eyebrow">Демо загружается</p>
+                    <h1>Мемы уже занимают столики</h1>
+                    <p id="loading-status">Разогреваем таверну...</p>
+                </div>
+
+                <div class="progress-wrap">
+                    <div class="progress-topline">
+                        <span>Загрузка</span>
+                        <strong id="loading-percent">0%</strong>
+                    </div>
+                    <div id="unity-progress-bar-empty" class="progress-track" style="display: none;">
+                        <div id="unity-progress-bar-full" class="progress-fill"></div>
+                        <div class="progress-shine"></div>
+                    </div>
+                    <div class="spinner">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="loading-tip">
+                    <span class="tip-dot"></span>
+                    <span id="loading-tip-text">Карточку можно перетащить прямо на мема.</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Additional body modules -->
+
+    <script>
+        const hideFullScreenButton = "";
+        const buildUrl = "Build";
+        const loaderUrl = buildUrl + "/Tavern_Web5.loader.js";
+        const config = {
+            dataUrl: buildUrl + "/Tavern_Web5.data.br",
+            frameworkUrl: buildUrl + "/Tavern_Web5.framework.js.br",
+            codeUrl: buildUrl + "/Tavern_Web5.wasm.br",
+        streamingAssetsUrl: "StreamingAssets",
+            companyName: "DefaultCompany",
+            productName: "MemeTaverna",
+            productVersion: "1.0"
+        };
+
+        const container = document.querySelector("#unity-container");
+        const canvas = document.querySelector("#unity-canvas");
+        const loadingCover = document.querySelector("#loading-cover");
+        const progressBarEmpty = document.querySelector("#unity-progress-bar-empty");
+        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+        const spinner = document.querySelector('.spinner');
+        const loadingPercent = document.querySelector("#loading-percent");
+        const loadingStatus = document.querySelector("#loading-status");
+        const loadingTipText = document.querySelector("#loading-tip-text");
+        const loadingTips = [
+            "Карточку можно перетащить прямо на мема.",
+            "Пульсирующие кнопки показывают доступные улучшения.",
+            "Сундуки открывают новые блюда для таверны.",
+            "Комнаты усиливают гостей и делают заказы выгоднее."
+        ];
+        let loadingTipIndex = 0;
+        let actualLoadProgress = 0;
+        let visualLoadProgress = 0;
+        let loadingComplete = false;
+        let loadingAnimationFrame = 0;
+
+        setInterval(() => {
+            if (!loadingTipText) return;
+            loadingTipIndex = (loadingTipIndex + 1) % loadingTips.length;
+            loadingTipText.textContent = loadingTips[loadingTipIndex];
+        }, 3600);
+
+        function RenderLoadingProgress(progress) {
+            const clampedProgress = Math.max(0, Math.min(progress, 1));
+            progressBarFull.style.width = `${100 * clampedProgress}%`;
+            loadingCover.style.setProperty("--load-progress", clampedProgress);
+            if (loadingPercent)
+                loadingPercent.textContent = `${Math.round(100 * clampedProgress)}%`;
+            if (loadingStatus) {
+                if (clampedProgress < 0.25) loadingStatus.textContent = "Собираем мемы за столами...";
+                else if (clampedProgress < 0.55) loadingStatus.textContent = "Готовим карточки и сундуки...";
+                else if (clampedProgress < 0.85) loadingStatus.textContent = "Наводим уют в комнатах...";
+                else loadingStatus.textContent = "Почти готово, открываем двери...";
+            }
+        }
+
+        function AnimateLoadingProgress() {
+            const visualCeiling = loadingComplete ? 1 : 0.92;
+
+            if (!loadingComplete && actualLoadProgress > 0) {
+                actualLoadProgress = Math.min(
+                    visualCeiling,
+                    Math.max(actualLoadProgress, visualLoadProgress + 0.0005)
+                );
+            }
+
+            const targetProgress = Math.min(
+                visualCeiling,
+                Math.max(actualLoadProgress, loadingComplete ? 1 : 0.05)
+            );
+            const progressGap = targetProgress - visualLoadProgress;
+
+            if (progressGap > 0.0001) {
+                const maxStep = loadingComplete ? 0.035 : 0.012;
+                const step = Math.min(progressGap, Math.max(0.001, Math.min(maxStep, progressGap * 0.08)));
+                visualLoadProgress += step;
+            } else {
+                visualLoadProgress = targetProgress;
+            }
+
+            RenderLoadingProgress(visualLoadProgress);
+
+            if (!loadingComplete || visualLoadProgress < 0.995) {
+                loadingAnimationFrame = requestAnimationFrame(AnimateLoadingProgress);
+            } else {
+                loadingAnimationFrame = 0;
+            }
+        }
+
+        function SetLoadingTarget(progress) {
+            spinner.style.display = "none";
+            progressBarEmpty.style.display = "";
+            actualLoadProgress = Math.max(
+                actualLoadProgress,
+                Math.min(Math.max(progress, 0.05), 0.92)
+            );
+
+            if (!loadingAnimationFrame)
+                loadingAnimationFrame = requestAnimationFrame(AnimateLoadingProgress);
+        }
+
+        function FinishLoading() {
+            loadingComplete = true;
+            actualLoadProgress = 1;
+
+            if (!loadingAnimationFrame)
+                loadingAnimationFrame = requestAnimationFrame(AnimateLoadingProgress);
+
+            setTimeout(() => {
+                RenderLoadingProgress(1);
+                loadingCover.classList.add("loading-done");
+                setTimeout(() => {
+                    loadingCover.style.display = "none";
+                }, 420);
+            }, 360);
+        }
+
+        const canFullscreen = (function () {
+            for (const key of [
+                'exitFullscreen',
+                'webkitExitFullscreen',
+                'webkitCancelFullScreen',
+                'mozCancelFullScreen',
+                'msExitFullscreen',
+            ]) {
+                if (key in document) {
+                    return true;
+                }
+            }
+            return false;
+        }());
+
+        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            container.className = "unity-mobile";
+            //config.devicePixelRatio = 1;
+        }
+
+        loadingCover.style.display = "";
+
+        let StartUnityInstance;
+        let ygGameInstance = null;
+        let ysdk = null;
+        let initYSDK = false;
+        let initGame = false;
+        let syncInit = false;
+        let isVisibility = true;
+        let isPausedGame = false;
+        const NO_DATA = 'no data';
+
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('visibilitychange', () => SetVisibility(!document.hidden));
+        window.addEventListener('blur', () => SetVisibility(false));
+        window.addEventListener('focus', () => SetVisibility(true));
+
+        window.addEventListener('pointerdown', () => {
+            FocusGame();
+            SetVisibility(true);
+        });
+
+        window.addEventListener('resize', () => FocusGame());
+        document.addEventListener('fullscreenchange', () => FocusGame());
+
+        const oRequestPointerLock = Element.prototype.requestPointerLock;
+        Element.prototype.requestPointerLock = async function hkRequestPointerLock(...args) {
+            try {
+                (args[0] ||= {}).unadjustedMovement = true;
+                await oRequestPointerLock.apply(this, args);
+            } catch (err) {
+                console.log(err);
+            }
+        };
+
+        function InstallBlurFocusBlocker() {
+            if (!('onblur' in document)) return;
+            if (window.blurFocusHandlersInstalled) return;
+
+            window.addEventListener('blur', function () {
+                let blockerButton = document.createElement('button');
+                blockerButton.style.position = 'fixed';
+                blockerButton.style.top = '0';
+                blockerButton.style.left = '0';
+                blockerButton.style.width = '100%';
+                blockerButton.style.height = '100%';
+                blockerButton.style.zIndex = '9999';
+                blockerButton.style.backgroundColor = 'rgba(0, 0, 0, 0)';
+                blockerButton.style.border = 'none';
+                blockerButton.style.cursor = 'default';
+
+                document.body.appendChild(blockerButton);
+
+                function removeBlocker() {
+                    if (blockerButton && blockerButton.parentNode) {
+                        blockerButton.parentNode.removeChild(blockerButton);
+                    }
+                    window.removeEventListener('focus', removeBlocker);
+                }
+
+                window.addEventListener('focus', removeBlocker);
+            });
+
+            window.blurFocusHandlersInstalled = true;
+        }
+
+        function FocusGame(checkingPauseStatus = true) {
+            if (!canvas) return;
+
+            requestAnimationFrame(() => {
+                if (checkingPauseStatus && isPausedGame) return;
+
+                const active = document.activeElement;
+                if (active && (active.tagName === 'INPUT' ||
+                    active.tagName === 'TEXTAREA' ||
+                    active.isContentEditable
+                )) {
+                    return;
+                }
+
+                canvas.focus({ preventScroll: true });
+            });
+        }
+
+        function SetVisibility(visibility) {
+            if (ysdk !== null && initGame === true && isVisibility !== visibility) {
+                isVisibility = visibility;
+                if (!visibility) {
+                    YG2Instance('SetFocusWindowGame', 'false');
+                }
+                else {
+                    YG2Instance('SetFocusWindowGame', 'true');
+                }
+            }
+        }
+
+        const PauseCallback = () => {
+            isPausedGame = true;
+            YG2Instance('SetPauseGame', 'true');
+        };
+
+        const ResumeCallback = () => {
+            isPausedGame = false;
+            YG2Instance('SetPauseGame', 'false');
+            FocusGame(false);
+        };
+
+        const script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = () => {
+            StartUnityInstance = function () {
+                createUnityInstance(canvas, config, (progress) => {
+                    SetLoadingTarget(progress);
+                }).then((unityInstance) => {
+                    ygGameInstance = unityInstance;
+                    FinishLoading();
+                    FocusGame();
+                    // Fill Background [Build Modify]
+                }).catch((message) => {
+                    console.error(message);
+                });
+            };
+
+            InstallBlurFocusBlocker();
+            InitYSDK();
+
+            if (IsLocalHost() || syncInit)
+                StartUnityInstance_IfUnloaded();
+        };
+
+        function StartUnityInstance_IfUnloaded() {
+            if (spinner.style.display !== "none")
+                StartUnityInstance();
+        }
+
+        function IsLocalHost() {
+            try {
+                if (window.top !== window) {
+                    return false;
+                }
+
+                const host = window.location.hostname;
+                if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) {
+                    LogStyledMessage("Local Host");
+                    return true;
+                }
+            }
+            catch (error) {
+                console.error("Error checking the local host:", error);
+                return false;
+            }
+        }
+
+        function YG2Instance(method) {
+            if (ygGameInstance == null)
+                return;
+
+            if (!initGame) {
+                setTimeout(function () {
+                    if (ygGameInstance)
+                        ygGameInstance.SendMessage('YG2Instance', method);
+                }, 100);
+            }
+            else {
+                ygGameInstance.SendMessage('YG2Instance', method);
+            }
+
+        }
+        function YG2Instance(method, arg) {
+            if (ygGameInstance == null)
+                return;
+
+            if (!initGame) {
+                setTimeout(function () {
+                    ygGameInstance.SendMessage('YG2Instance', method, arg);
+                }, 100);
+            }
+            else {
+                ygGameInstance.SendMessage('YG2Instance', method, arg);
+            }
+        }
+
+        function LogStyledMessage(message, style = 'color: #FFDF73; background-color: #454545') {
+            console.log('%c' + message, style);
+        }
+
+        async function InitYSDK() {
+            try {
+                if (IsLocalHost()) return;
+
+                ysdk = await YaGames.init();
+
+                const lang =
+                    (ysdk?.environment?.i18n?.lang) ? ysdk.environment.i18n.lang : "en";
+
+                function SendLangToUnity() {
+                    if (ygGameInstance) {
+                        ygGameInstance.SendMessage('YG2Instance', 'SetLanguage', lang);
+                    } else {
+                        setTimeout(SendLangToUnity, 100);
+                    }
+                }
+                SendLangToUnity();
+
+                ysdk.on('game_api_pause', PauseCallback);
+                ysdk.on('game_api_resume', ResumeCallback);
+
+                // Additional init0 modules
+
+                // Additional init1 modules
+
+                // Additional init2 modules
+
+                // Additional init modules
+
+                initYSDK = true;
+                if (ygGameInstance != null)
+                    ygGameInstance.SendMessage('YG2Instance', 'InitSDKComplete');
+
+                LogStyledMessage('Init YandexSDK Success');
+
+            } catch (e) {
+                console.error('CRASH Initialization SDK: ', e);
+            }
+
+            if (!IsLocalHost() && !syncInit)
+                StartUnityInstance_IfUnloaded();
+        }
+
+        function InitGame() {
+            initGame = true;
+
+            setTimeout(function () {
+                if (isPausedGame == true)
+                    YG2Instance('SetPauseGame', 'true');
+            }, 100);
+
+            // Additional start modules
+        }
+
+        // Additional script modules
+
+        document.body.appendChild(script);
+    </script>
+
+<script>console.log('%c' + '[PluginYG2 v2.0091] [Build: 71] [Platform: Null]', 'color: #FFDF73; background-color: #454545');</script>
+</body>
+</html>

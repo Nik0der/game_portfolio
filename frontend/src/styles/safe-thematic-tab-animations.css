@@ -1,0 +1,393 @@
+/* Safe thematic animations for existing project tabs.
+   Важно: этот файл НЕ меняет ProjectCarousel.jsx, только добавляет декор поверх текущей витрины. */
+
+/* Общая безопасность */
+.premiumSpotlightCard {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Декор через псевдо-слои, без изменения JSX */
+.premiumSpotlightCard[data-project-id]::before,
+.premiumSpotlightCard[data-project-id]::after {
+  pointer-events: none;
+}
+
+/* =========================
+   SHADOWS OF THE NAV
+   ========================= */
+
+.premiumSpotlightCard[data-project-id="shadow-of-the-nav"] {
+  --theme-glow-a: rgba(94, 128, 105, .22);
+  --theme-glow-b: rgba(255, 172, 92, .13);
+}
+
+.premiumSpotlightCard[data-project-id="shadow-of-the-nav"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 78% 28%, rgba(196, 232, 255, .10), transparent 18%),
+    radial-gradient(circle at 82% 70%, rgba(255, 169, 93, .08), transparent 24%),
+    linear-gradient(90deg, transparent 55%, rgba(13, 22, 17, .52) 100%);
+  animation: shadowBreath 8s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="shadow-of-the-nav"]::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: 80px;
+  width: 520px;
+  height: 380px;
+  z-index: 1;
+  opacity: .42;
+  background:
+    radial-gradient(ellipse at 28% 62%, rgba(210, 232, 240, .18), transparent 18%),
+    radial-gradient(ellipse at 68% 70%, rgba(210, 232, 240, .13), transparent 20%),
+    linear-gradient(90deg, transparent 0%, rgba(220, 232, 240, .10) 45%, transparent 100%);
+  filter: blur(18px);
+  animation: shadowFogMove 12s ease-in-out infinite alternate;
+}
+
+.premiumSpotlightCard[data-project-id="shadow-of-the-nav"] .premiumPreviewWrap::before {
+  content: "";
+  position: absolute;
+  inset: auto auto 22px 20px;
+  width: 34px;
+  height: 12px;
+  z-index: 5;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 25% 50%, rgba(215, 244, 255, .9) 0 22%, transparent 24%),
+    radial-gradient(circle at 75% 50%, rgba(215, 244, 255, .9) 0 22%, transparent 24%);
+  box-shadow: 0 0 22px rgba(215, 244, 255, .35);
+  animation: shadowEyesBlink 5s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="shadow-of-the-nav"] .premiumPreviewWrap::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: -6px;
+  width: 2px;
+  height: 92px;
+  z-index: 5;
+  background: linear-gradient(180deg, rgba(255, 235, 180, .38), transparent);
+  transform-origin: top center;
+  animation: hangingCharm 6s ease-in-out infinite;
+}
+
+/* =========================
+   MEME TAVERN
+   ========================= */
+
+.premiumSpotlightCard[data-project-id="meme-tavern"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 80% 22%, rgba(255, 210, 92, .20), transparent 22%),
+    radial-gradient(circle at 70% 76%, rgba(189, 103, 255, .14), transparent 18%),
+    radial-gradient(circle at 92% 56%, rgba(255, 124, 64, .13), transparent 18%);
+  animation: tavernWarmPulse 6s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="meme-tavern"]::after {
+  content: "";
+  position: absolute;
+  right: 44px;
+  top: 80px;
+  width: 240px;
+  height: 360px;
+  z-index: 1;
+  opacity: .55;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe58a 0 8px, transparent 9px),
+    radial-gradient(circle at 72% 34%, #ffd05b 0 11px, transparent 12px),
+    radial-gradient(circle at 40% 72%, #c579ff 0 10px, transparent 11px),
+    linear-gradient(135deg, transparent 0 38%, rgba(255,255,255,.18) 39% 42%, transparent 43%);
+  filter: drop-shadow(0 0 18px rgba(255, 207, 91, .25));
+  animation: tavernItemsFloat 7s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="meme-tavern"] .premiumPreviewWrap::before {
+  content: "";
+  position: absolute;
+  right: -14px;
+  top: 32px;
+  width: 54px;
+  height: 72px;
+  z-index: 5;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.22);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05)),
+    linear-gradient(135deg, rgba(118, 61, 255, .85), rgba(222, 108, 255, .75));
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+  transform: rotate(9deg);
+  animation: tavernCardFloat 5.5s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="meme-tavern"] .premiumPreviewWrap::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  bottom: 44px;
+  width: 40px;
+  height: 40px;
+  z-index: 5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8b4 0%, #ffd668 42%, #9d6400 100%);
+  box-shadow: 0 0 24px rgba(255, 210, 92, .35);
+  animation: tavernCoinSpin 4.8s ease-in-out infinite;
+}
+
+/* =========================
+   FOREST SURVIVAL
+   ========================= */
+
+.premiumSpotlightCard[data-project-id="forest-survival-prototype"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 78% 75%, rgba(255, 139, 54, .18), transparent 18%),
+    radial-gradient(circle at 86% 24%, rgba(158, 219, 130, .10), transparent 22%),
+    linear-gradient(90deg, transparent 55%, rgba(12, 28, 19, .42) 100%);
+  animation: forestFireBreath 5.5s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="forest-survival-prototype"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 420px;
+  height: 520px;
+  z-index: 1;
+  opacity: .38;
+  background:
+    radial-gradient(circle at 22% 10%, #d9ff9a 0 4px, transparent 5px),
+    radial-gradient(circle at 62% 28%, #fff4a6 0 3px, transparent 4px),
+    radial-gradient(circle at 48% 58%, #c4ff88 0 4px, transparent 5px),
+    radial-gradient(circle at 82% 78%, #ff9e46 0 5px, transparent 6px);
+  filter: blur(.2px) drop-shadow(0 0 12px rgba(226,255,160,.32));
+  animation: forestFireflies 6.5s ease-in-out infinite alternate;
+}
+
+.premiumSpotlightCard[data-project-id="forest-survival-prototype"] .premiumPreviewWrap::before {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 80px;
+  height: 80px;
+  z-index: 5;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 124, .46), rgba(255, 112, 42, .18) 42%, transparent 70%);
+  filter: blur(4px);
+  animation: campfirePulse 2.8s ease-in-out infinite;
+}
+
+/* =========================
+   SCI-FI PLATFORMER
+   ========================= */
+
+.premiumSpotlightCard[data-project-id="pc-platformer"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, transparent 0 62%, rgba(62, 211, 255, .12) 63%, transparent 66%),
+    linear-gradient(180deg, transparent 0 35%, rgba(255, 70, 70, .09) 36%, transparent 38%),
+    radial-gradient(circle at 82% 40%, rgba(89, 210, 255, .17), transparent 24%);
+  animation: sciFiScan 4.5s linear infinite;
+}
+
+.premiumSpotlightCard[data-project-id="pc-platformer"]::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: 64px;
+  width: 110px;
+  height: 110px;
+  z-index: 1;
+  border-radius: 50%;
+  border: 12px dashed rgba(255, 205, 78, .36);
+  box-shadow: 0 0 28px rgba(255, 205, 78, .16);
+  animation: gearRotateSafe 12s linear infinite;
+}
+
+.premiumSpotlightCard[data-project-id="pc-platformer"] .premiumPreviewWrap::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 80px;
+  width: 220px;
+  height: 3px;
+  z-index: 5;
+  background: linear-gradient(90deg, transparent, rgba(255, 75, 75, .95), transparent);
+  box-shadow: 0 0 18px rgba(255, 75, 75, .55);
+  animation: platformerLaser 3.2s linear infinite;
+}
+
+/* =========================
+   DIGITAL CIRCUS
+   ========================= */
+
+.premiumSpotlightCard[data-project-id="digital-circus-clicker"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(255, 91, 200, .22), transparent 18%),
+    radial-gradient(circle at 70% 64%, rgba(90, 225, 255, .16), transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255, 226, 90, .18), transparent 18%);
+  animation: circusGlow 4.8s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="digital-circus-clicker"]::after {
+  content: "";
+  position: absolute;
+  right: 46px;
+  top: 72px;
+  width: 280px;
+  height: 360px;
+  z-index: 1;
+  opacity: .55;
+  background:
+    radial-gradient(circle at 20% 18%, #ff68cf 0 9px, transparent 10px),
+    radial-gradient(circle at 76% 26%, #65eaff 0 10px, transparent 11px),
+    radial-gradient(circle at 48% 68%, #ffe66d 0 12px, transparent 13px),
+    linear-gradient(135deg, transparent 0 42%, rgba(255,255,255,.16) 43% 46%, transparent 47%);
+  animation: circusConfettiDrift 6s ease-in-out infinite;
+}
+
+.premiumSpotlightCard[data-project-id="digital-circus-clicker"] .premiumPreviewWrap::before {
+  content: "";
+  position: absolute;
+  right: -12px;
+  bottom: 36px;
+  width: 76px;
+  height: 76px;
+  z-index: 5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8b4, #ffd24a 42%, #9c6100 100%);
+  box-shadow: 0 0 28px rgba(255, 220, 86, .36);
+  animation: circusButtonPulse 3.2s ease-in-out infinite;
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+
+@keyframes shadowBreath {
+  0%, 100% { opacity: .75; }
+  50% { opacity: 1; }
+}
+
+@keyframes shadowFogMove {
+  0% { transform: translate3d(-24px, 8px, 0); opacity: .28; }
+  100% { transform: translate3d(24px, -10px, 0); opacity: .52; }
+}
+
+@keyframes shadowEyesBlink {
+  0%, 42%, 100% { opacity: .75; transform: scaleY(1); }
+  45%, 48% { opacity: .15; transform: scaleY(.2); }
+}
+
+@keyframes hangingCharm {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+@keyframes tavernWarmPulse {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+
+@keyframes tavernItemsFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-18px, -18px, 0) rotate(5deg); }
+}
+
+@keyframes tavernCardFloat {
+  0%, 100% { transform: translateY(0) rotate(9deg); }
+  50% { transform: translateY(-12px) rotate(-4deg); }
+}
+
+@keyframes tavernCoinSpin {
+  0%, 100% { transform: translateY(0) rotateY(0deg); }
+  50% { transform: translateY(-10px) rotateY(180deg); }
+}
+
+@keyframes forestFireBreath {
+  0%, 100% { opacity: .72; }
+  50% { opacity: 1; }
+}
+
+@keyframes forestFireflies {
+  0% { transform: translate3d(0, 0, 0); opacity: .25; }
+  100% { transform: translate3d(-22px, 18px, 0); opacity: .55; }
+}
+
+@keyframes campfirePulse {
+  0%, 100% { transform: scale(.92); opacity: .62; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes sciFiScan {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  100% { background-position: 220px 0, 0 120px, 0 0; }
+}
+
+@keyframes gearRotateSafe {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes platformerLaser {
+  0% { transform: translateX(-60px); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateX(320px); opacity: 0; }
+}
+
+@keyframes circusGlow {
+  0%, 100% { opacity: .75; filter: hue-rotate(0deg); }
+  50% { opacity: 1; filter: hue-rotate(18deg); }
+}
+
+@keyframes circusConfettiDrift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(18px) rotate(6deg); }
+}
+
+@keyframes circusButtonPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(255, 220, 86, .30); }
+  50% { transform: scale(1.09); box-shadow: 0 0 46px rgba(255, 220, 86, .50); }
+}
+
+/* Не перегружаем телефон */
+@media (max-width: 760px) {
+  .premiumSpotlightCard[data-project-id]::after,
+  .premiumSpotlightCard[data-project-id] .premiumPreviewWrap::before,
+  .premiumSpotlightCard[data-project-id] .premiumPreviewWrap::after {
+    display: none !important;
+  }
+}
+
+/* Уважение к настройке уменьшения анимаций */
+@media (prefers-reduced-motion: reduce) {
+  .premiumSpotlightCard[data-project-id]::before,
+  .premiumSpotlightCard[data-project-id]::after,
+  .premiumSpotlightCard[data-project-id] .premiumPreviewWrap::before,
+  .premiumSpotlightCard[data-project-id] .premiumPreviewWrap::after {
+    animation: none !important;
+  }
+}

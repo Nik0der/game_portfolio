@@ -1,0 +1,362 @@
+/* === Shadows of the Nav cinematic transition === */
+
+.shadowTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  background: #010204;
+  pointer-events: none;
+  animation: shadowSceneFadeOut 5.2s ease forwards;
+}
+
+.shadowBg {
+  position: absolute;
+  inset: -5%;
+  background-image:
+    linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,.76)),
+    url("/transitions/shadow/forest-entry-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.06);
+  animation: forestPushIn 5.2s cubic-bezier(.16,.8,.2,1) forwards;
+}
+
+.shadowTunnel {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 56%, transparent 0 16%, rgba(0,0,0,.15) 26%, rgba(0,0,0,.72) 74%, #000 100%),
+    radial-gradient(circle at 50% 45%, rgba(83,117,134,.12), transparent 34%);
+  animation: tunnelPulse 5.2s ease forwards;
+}
+
+.shadowTree {
+  position: absolute;
+  top: -12vh;
+  height: 124vh;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(.42) contrast(1.22) saturate(.75) drop-shadow(0 0 26px rgba(0,0,0,.9));
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+.treeLeftOne {
+  left: -22vw;
+  animation: treeRushLeftOne 2.6s cubic-bezier(.12,.78,.18,1) forwards;
+}
+
+.treeRightOne {
+  right: -22vw;
+  animation: treeRushRightOne 2.6s cubic-bezier(.12,.78,.18,1) forwards;
+}
+
+.treeLeftTwo {
+  left: -34vw;
+  opacity: 0;
+  transform: scale(1.35);
+  animation: treeRushLeftTwo 3.2s cubic-bezier(.12,.78,.18,1) .95s forwards;
+}
+
+.treeRightTwo {
+  right: -34vw;
+  opacity: 0;
+  transform: scale(1.35);
+  animation: treeRushRightTwo 3.2s cubic-bezier(.12,.78,.18,1) 1.08s forwards;
+}
+
+.shadowFog {
+  position: absolute;
+  left: 50%;
+  bottom: -12vh;
+  width: 120vw;
+  height: auto;
+  opacity: .58;
+  mix-blend-mode: screen;
+  filter: blur(1px) saturate(.85);
+  transform: translateX(-50%);
+  will-change: transform, opacity;
+}
+
+.fogBack {
+  opacity: .34;
+  animation: fogDriftBack 5.2s ease forwards;
+}
+
+.fogFront {
+  opacity: .72;
+  transform: translateX(-50%) scale(1.25);
+  animation: fogDriftFront 5.2s ease forwards;
+}
+
+.shadowCreature {
+  position: absolute;
+  pointer-events: none;
+  filter: brightness(.42) contrast(1.3) saturate(.7) drop-shadow(0 0 34px rgba(0,0,0,.9));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.opletayIntro {
+  height: 92vh;
+  left: 2vw;
+  bottom: -4vh;
+  animation: creatureFlashLeft 5.2s ease forwards;
+}
+
+.navkaIntro {
+  height: 78vh;
+  right: 5vw;
+  bottom: -4vh;
+  filter: brightness(.68) contrast(1.08) saturate(.65) drop-shadow(0 0 40px rgba(65,115,140,.28));
+  animation: navkaGhost 5.2s ease forwards;
+}
+
+.molchalnikIntro {
+  height: 82vh;
+  left: 58vw;
+  bottom: -5vh;
+  filter: brightness(.38) contrast(1.25) drop-shadow(0 0 38px rgba(220,144,52,.12));
+  animation: molchalnikAppear 5.2s ease forwards;
+}
+
+.kolovertyshIntro {
+  position: absolute;
+  width: min(52vw, 760px);
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%) scale(.72);
+  opacity: 0;
+  filter: brightness(.78) contrast(1.12) drop-shadow(0 0 30px rgba(207,140,47,.16));
+  animation: kolovertyshPeek 5.2s ease forwards;
+}
+
+.shadowCutToHouse {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.22), rgba(0,0,0,.62)),
+    url("/transitions/shadow/clearing-house-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.16);
+  filter: blur(10px) brightness(.65);
+  animation: revealHouse 5.2s ease forwards;
+}
+
+.shadowIntroText {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 7vh, 78px);
+  transform: translateX(-50%);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: rgba(255,255,255,.82);
+  text-shadow: 0 0 24px rgba(0,0,0,.85);
+  animation: introTextMove 5.2s ease forwards;
+}
+
+.shadowIntroText span {
+  display: block;
+  color: #d6a45b;
+  font-size: clamp(13px, 1.3vw, 18px);
+  font-weight: 900;
+}
+
+.shadowIntroText b {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(24px, 4vw, 58px);
+  line-height: .9;
+  letter-spacing: -.02em;
+}
+
+/* Final page style */
+
+.shadowFinalHero .detailHeroBg {
+  background-position: center;
+  animation: shadowHouseBreath 18s ease-in-out infinite alternate;
+}
+
+.shadowRuneOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(to bottom, transparent, rgba(0,0,0,.65)),
+    radial-gradient(circle at 18% 52%, rgba(215,155,66,.08), transparent 28%);
+  pointer-events: none;
+}
+
+.shadowFogFinal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    url("/transitions/shadow/fog-layer.png") bottom center / 120% auto no-repeat;
+  opacity: .32;
+  mix-blend-mode: screen;
+  animation: finalFogMove 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.shadowWindowPulse {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 49%, rgba(221,143,46,.18), transparent 7%),
+    radial-gradient(circle at 84% 84%, rgba(221,143,46,.16), transparent 8%),
+    radial-gradient(circle at 61% 42%, rgba(221,143,46,.12), transparent 5%);
+  animation: windowPulse 3.2s ease-in-out infinite;
+}
+
+.shadowDetailContent {
+  background:
+    radial-gradient(circle at 78% 0%, rgba(215,155,66,.08), transparent 30%),
+    linear-gradient(to bottom, #05060d, #07070b);
+}
+
+/* Animation keyframes */
+
+@keyframes shadowSceneFadeOut {
+  0%, 86% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes forestPushIn {
+  0% { transform: scale(1.05) translateY(0); filter: brightness(.72) blur(0); }
+  45% { transform: scale(1.22) translateY(-1.5vh); filter: brightness(.62) blur(.3px); }
+  72% { transform: scale(1.42) translateY(-2.5vh); filter: brightness(.42) blur(1.5px); }
+  100% { transform: scale(1.58) translateY(-3vh); filter: brightness(.20) blur(3px); }
+}
+
+@keyframes tunnelPulse {
+  0% { opacity: .6; }
+  38% { opacity: .84; }
+  68% { opacity: 1; background:
+    radial-gradient(circle at 50% 56%, transparent 0 10%, rgba(0,0,0,.34) 23%, rgba(0,0,0,.88) 72%, #000 100%);
+  }
+  100% { opacity: 1; }
+}
+
+@keyframes treeRushLeftOne {
+  0% { transform: translateX(0) scale(1.1); opacity: .2; filter: blur(5px) brightness(.28); }
+  18% { opacity: 1; }
+  60% { transform: translateX(36vw) scale(1.75); opacity: 1; filter: blur(1px) brightness(.38); }
+  100% { transform: translateX(-56vw) scale(2.8); opacity: 0; filter: blur(12px) brightness(.16); }
+}
+
+@keyframes treeRushRightOne {
+  0% { transform: translateX(0) scale(1.1); opacity: .2; filter: blur(5px) brightness(.28); }
+  18% { opacity: 1; }
+  60% { transform: translateX(-36vw) scale(1.75); opacity: 1; filter: blur(1px) brightness(.38); }
+  100% { transform: translateX(56vw) scale(2.8); opacity: 0; filter: blur(12px) brightness(.16); }
+}
+
+@keyframes treeRushLeftTwo {
+  0% { transform: translateX(-18vw) scale(1.4); opacity: 0; filter: blur(8px) brightness(.18); }
+  28% { opacity: .95; }
+  68% { transform: translateX(42vw) scale(2.45); opacity: 1; filter: blur(2px) brightness(.26); }
+  100% { transform: translateX(-62vw) scale(3.4); opacity: 0; filter: blur(15px) brightness(.08); }
+}
+
+@keyframes treeRushRightTwo {
+  0% { transform: translateX(18vw) scale(1.4); opacity: 0; filter: blur(8px) brightness(.18); }
+  28% { opacity: .95; }
+  68% { transform: translateX(-42vw) scale(2.45); opacity: 1; filter: blur(2px) brightness(.26); }
+  100% { transform: translateX(62vw) scale(3.4); opacity: 0; filter: blur(15px) brightness(.08); }
+}
+
+@keyframes fogDriftBack {
+  0% { transform: translateX(-55%) translateY(6vh) scale(1.1); opacity: .18; }
+  50% { transform: translateX(-47%) translateY(-4vh) scale(1.2); opacity: .42; }
+  100% { transform: translateX(-52%) translateY(-12vh) scale(1.46); opacity: .08; }
+}
+
+@keyframes fogDriftFront {
+  0% { transform: translateX(-48%) translateY(10vh) scale(1.25); opacity: .38; }
+  45% { transform: translateX(-54%) translateY(-5vh) scale(1.55); opacity: .82; }
+  100% { transform: translateX(-50%) translateY(-18vh) scale(1.9); opacity: .18; }
+}
+
+@keyframes creatureFlashLeft {
+  0%, 24% { opacity: 0; transform: translateX(-18vw) scale(.86); }
+  35% { opacity: .72; transform: translateX(2vw) scale(1); }
+  47% { opacity: .12; transform: translateX(7vw) scale(1.08); }
+  100% { opacity: 0; transform: translateX(-22vw) scale(1.35); }
+}
+
+@keyframes navkaGhost {
+  0%, 34% { opacity: 0; transform: translateX(12vw) translateY(2vh) scale(.9); }
+  48% { opacity: .62; transform: translateX(0) translateY(0) scale(1.02); }
+  58% { opacity: .18; transform: translateX(-2vw) translateY(-1vh) scale(1.06); }
+  100% { opacity: 0; transform: translateX(18vw) translateY(-2vh) scale(1.14); }
+}
+
+@keyframes molchalnikAppear {
+  0%, 46% { opacity: 0; transform: translateY(4vh) scale(.92); }
+  58% { opacity: .74; transform: translateY(0) scale(1); }
+  72% { opacity: .16; transform: translateY(-1vh) scale(1.04); }
+  100% { opacity: 0; transform: translateY(-3vh) scale(1.1); }
+}
+
+@keyframes kolovertyshPeek {
+  0%, 16% { opacity: 0; transform: translate(-50%, -48%) scale(.55); }
+  25% { opacity: .92; transform: translate(-50%, -50%) scale(.74); }
+  34% { opacity: .2; transform: translate(-50%, -50%) scale(.78); }
+  44% { opacity: .72; transform: translate(-50%, -50%) scale(.66); }
+  55%, 100% { opacity: 0; transform: translate(-50%, -52%) scale(.48); }
+}
+
+@keyframes revealHouse {
+  0%, 72% { opacity: 0; transform: scale(1.18); filter: blur(12px) brightness(.42); }
+  84% { opacity: 1; transform: scale(1.08); filter: blur(4px) brightness(.58); }
+  100% { opacity: 1; transform: scale(1.02); filter: blur(0) brightness(.82); }
+}
+
+@keyframes introTextMove {
+  0% { opacity: 0; transform: translateX(-50%) translateY(24px); }
+  16% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  58% { opacity: 1; }
+  80% { opacity: .15; transform: translateX(-50%) translateY(-18px) scale(.94); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-34px) scale(.9); }
+}
+
+@keyframes shadowHouseBreath {
+  from { transform: scale(1.02); filter: brightness(.72) saturate(.92); }
+  to { transform: scale(1.09); filter: brightness(.86) saturate(1.08); }
+}
+
+@keyframes finalFogMove {
+  from { transform: translateX(-5vw) translateY(2vh) scale(1.05); opacity: .22; }
+  to { transform: translateX(5vw) translateY(-2vh) scale(1.18); opacity: .4; }
+}
+
+@keyframes windowPulse {
+  0%, 100% { opacity: .45; filter: blur(0); }
+  50% { opacity: .82; filter: blur(2px); }
+}
+
+@media (max-width: 800px) {
+  .shadowTree {
+    height: 115vh;
+  }
+
+  .opletayIntro {
+    height: 72vh;
+  }
+
+  .navkaIntro,
+  .molchalnikIntro {
+    height: 68vh;
+  }
+
+  .kolovertyshIntro {
+    width: 82vw;
+  }
+}

@@ -1,0 +1,331 @@
+/* Platformer, Tavern and Circus visual upgrade.
+   Safe CSS-only visuals + copied images. */
+
+:root {
+  --platformer-bg-new: url("/images/portfolio/platformer-cinematic-bg.jpg");
+  --platformer-icon-new: url("/images/portfolio/platformer-cinematic-icon.jpg");
+}
+
+/* =========================================================
+   PLATFORMER: replace project background/icon visuals
+   ========================================================= */
+
+.project-pc-platformer,
+[data-project-id="pc-platformer"],
+.project-mobile-platformer,
+[data-project-id="mobile-platformer"] {
+  --project-bg: var(--platformer-bg-new) !important;
+}
+
+.project-pc-platformer::before,
+[data-project-id="pc-platformer"]::before,
+.project-mobile-platformer::before,
+[data-project-id="mobile-platformer"]::before {
+  background-image: var(--platformer-bg-new) !important;
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+.project-pc-platformer .finalFloatingImage,
+[data-project-id="pc-platformer"] .finalFloatingImage,
+.project-mobile-platformer .finalFloatingImage,
+[data-project-id="mobile-platformer"] .finalFloatingImage,
+.project-build-pc-platformer .projectBuildPreview,
+.project-build-mobile-platformer .projectBuildPreview {
+  background-image: var(--platformer-bg-new) !important;
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+[data-project-id="pc-platformer"] .finalProjectIcon,
+[data-project-id="mobile-platformer"] .finalProjectIcon,
+.project-pc-platformer .finalProjectIcon,
+.project-mobile-platformer .finalProjectIcon {
+  content: var(--platformer-icon-new);
+}
+
+/* icons inside nav/detail/build cards: works for normal img if browser supports content replacement */
+.finalProjectNav button img[src*="platform"],
+.detailPage.project-pc-platformer .detailTitleRow img,
+.detailPage.project-mobile-platformer .detailTitleRow img,
+.project-build-pc-platformer .projectBuildPreview img,
+.project-build-mobile-platformer .projectBuildPreview img {
+  content: var(--platformer-icon-new);
+  object-fit: cover;
+}
+
+/* Stronger platformer atmosphere */
+.detailPage.project-pc-platformer .detailHeroBg,
+.detailPage.project-mobile-platformer .detailHeroBg {
+  background-image: var(--platformer-bg-new) !important;
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+.detailPage.project-pc-platformer,
+.detailPage.project-mobile-platformer {
+  background:
+    radial-gradient(circle at 78% 20%, rgba(255, 58, 58, .16), transparent 34%),
+    radial-gradient(circle at 20% 80%, rgba(54, 255, 122, .10), transparent 32%),
+    #070809;
+}
+
+/* =========================================================
+   MEME TAVERN: transparent falling items
+   ========================================================= */
+
+.detailPage.project-meme-tavern {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.detailPage.project-meme-tavern::before {
+  content: "";
+  position: fixed;
+  left: -22px;
+  top: -300px;
+  width: 260px;
+  height: calc(100vh + 700px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: .48;
+  background-image:
+    url("/images/tavern-items-alpha/jester_hat.png"),
+    url("/images/tavern-items-alpha/crocodile.png"),
+    url("/images/tavern-items-alpha/smile_mask.png"),
+    url("/images/tavern-items-alpha/corn.png"),
+    url("/images/tavern-items-alpha/black_button.png");
+  background-repeat: no-repeat;
+  background-size: 96px auto, 122px auto, 96px auto, 94px auto, 72px auto;
+  background-position:
+    38px 40px,
+    122px 220px,
+    32px 430px,
+    142px 650px,
+    62px 890px;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.42));
+  animation: tavernAlphaItemsFallLeft 20s linear infinite;
+}
+
+.detailPage.project-meme-tavern::after {
+  content: "";
+  position: fixed;
+  right: -20px;
+  top: -360px;
+  width: 270px;
+  height: calc(100vh + 760px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: .52;
+  background-image:
+    url("/images/tavern-items-alpha/red_ribbon.png"),
+    url("/images/tavern-items-alpha/tommy_gun.png"),
+    url("/images/tavern-items-alpha/circus_teeth.png"),
+    url("/images/tavern-items-alpha/corn.png"),
+    url("/images/tavern-items-alpha/jester_hat.png");
+  background-repeat: no-repeat;
+  background-size: 140px auto, 130px auto, 120px auto, 90px auto, 92px auto;
+  background-position:
+    96px 50px,
+    14px 260px,
+    126px 480px,
+    36px 720px,
+    136px 980px;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.45));
+  animation: tavernAlphaItemsFallRight 23s linear infinite;
+}
+
+.detailPage.project-meme-tavern .detailHero,
+.detailPage.project-meme-tavern .detailContent {
+  position: relative;
+  z-index: 4;
+}
+
+.detailPage.project-meme-tavern .projectBuildBlock::before {
+  background-image:
+    url("/images/tavern-items-alpha/jester_hat.png"),
+    url("/images/tavern-items-alpha/crocodile.png"),
+    url("/images/tavern-items-alpha/smile_mask.png"),
+    url("/images/tavern-items-alpha/corn.png") !important;
+  background-repeat: no-repeat !important;
+  background-size: 110px auto, 132px auto, 104px auto, 90px auto !important;
+  background-position: 4% 10%, 92% 6%, 10% 86%, 88% 78% !important;
+  opacity: .22 !important;
+}
+
+/* =========================================================
+   DIGITAL CIRCUS: animated circus items
+   ========================================================= */
+
+.detailPage.project-digital-circus-clicker {
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255, 65, 205, .18), transparent 34%),
+    radial-gradient(circle at 18% 80%, rgba(65, 220, 255, .14), transparent 34%),
+    #08050f;
+}
+
+.detailPage.project-digital-circus-clicker::before {
+  content: "";
+  position: fixed;
+  left: -24px;
+  top: -320px;
+  width: 280px;
+  height: calc(100vh + 760px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: .52;
+  background-image:
+    url("/images/circus-items-alpha/jester_hat.png"),
+    url("/images/circus-items-alpha/circus_teeth.png"),
+    url("/images/circus-items-alpha/red_ribbon.png"),
+    url("/images/circus-items-alpha/smile_mask.png");
+  background-repeat: no-repeat;
+  background-size: 108px auto, 132px auto, 150px auto, 92px auto;
+  background-position:
+    42px 40px,
+    120px 260px,
+    20px 520px,
+    146px 800px;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,.45));
+  animation: circusAlphaItemsFallLeft 19s linear infinite;
+}
+
+.detailPage.project-digital-circus-clicker::after {
+  content: "";
+  position: fixed;
+  right: -24px;
+  top: -380px;
+  width: 280px;
+  height: calc(100vh + 820px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    url("/images/circus-items-alpha/red_ribbon.png"),
+    url("/images/circus-items-alpha/jester_hat.png"),
+    url("/images/circus-items-alpha/crocodile.png"),
+    url("/images/circus-items-alpha/circus_teeth.png");
+  background-repeat: no-repeat;
+  background-size: 160px auto, 96px auto, 126px auto, 116px auto;
+  background-position:
+    90px 60px,
+    32px 300px,
+    118px 540px,
+    28px 820px;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,.48));
+  animation: circusAlphaItemsFallRight 22s linear infinite;
+}
+
+.detailPage.project-digital-circus-clicker .detailHero,
+.detailPage.project-digital-circus-clicker .detailContent {
+  position: relative;
+  z-index: 4;
+}
+
+.detailPage.project-digital-circus-clicker .detailTabs {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 74, 212, .16), transparent 34%),
+    radial-gradient(circle at 82% 0%, rgba(72, 220, 255, .12), transparent 34%),
+    rgba(255,255,255,.055);
+  border-color: rgba(255, 115, 220, .16);
+}
+
+.detailPage.project-digital-circus-clicker .detailTabs button.active {
+  background: linear-gradient(135deg, #ff5bd5, #64eaff);
+  color: #08050f;
+  box-shadow: 0 12px 38px rgba(255, 91, 213, .28);
+}
+
+.detailPage.project-digital-circus-clicker .projectBuildBlock {
+  position: relative;
+  overflow: hidden;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 91, 213, .16), transparent 30%),
+    radial-gradient(circle at 84% 10%, rgba(100, 234, 255, .13), transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.028));
+}
+
+.detailPage.project-digital-circus-clicker .projectBuildBlock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .20;
+  background-image:
+    url("/images/circus-items-alpha/jester_hat.png"),
+    url("/images/circus-items-alpha/circus_teeth.png"),
+    url("/images/circus-items-alpha/red_ribbon.png"),
+    url("/images/circus-items-alpha/smile_mask.png");
+  background-repeat: no-repeat;
+  background-size: 120px auto, 150px auto, 180px auto, 100px auto;
+  background-position: 5% 12%, 92% 8%, 10% 86%, 88% 78%;
+  animation: circusBuildItemsFloat 8s ease-in-out infinite alternate;
+}
+
+.detailPage.project-digital-circus-clicker .projectBuildHeader,
+.detailPage.project-digital-circus-clicker .projectBuildCard {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   Keyframes
+   ========================================================= */
+
+@keyframes tavernAlphaItemsFallLeft {
+  from { transform: translate3d(0, -120px, 0) rotate(-4deg); }
+  to { transform: translate3d(0, 360px, 0) rotate(7deg); }
+}
+
+@keyframes tavernAlphaItemsFallRight {
+  from { transform: translate3d(0, -140px, 0) rotate(5deg); }
+  to { transform: translate3d(0, 400px, 0) rotate(-7deg); }
+}
+
+@keyframes circusAlphaItemsFallLeft {
+  from { transform: translate3d(0, -130px, 0) rotate(7deg); }
+  to { transform: translate3d(0, 390px, 0) rotate(-8deg); }
+}
+
+@keyframes circusAlphaItemsFallRight {
+  from { transform: translate3d(0, -160px, 0) rotate(-7deg); }
+  to { transform: translate3d(0, 430px, 0) rotate(8deg); }
+}
+
+@keyframes circusBuildItemsFloat {
+  from { transform: translate3d(-10px, 8px, 0) rotate(-1deg); }
+  to { transform: translate3d(14px, -14px, 0) rotate(2deg); }
+}
+
+@media (max-width: 980px) {
+  .detailPage.project-meme-tavern::before,
+  .detailPage.project-meme-tavern::after,
+  .detailPage.project-digital-circus-clicker::before,
+  .detailPage.project-digital-circus-clicker::after {
+    opacity: .18;
+    width: 160px;
+  }
+}
+
+@media (max-width: 700px) {
+  .detailPage.project-meme-tavern::before,
+  .detailPage.project-meme-tavern::after,
+  .detailPage.project-digital-circus-clicker::before,
+  .detailPage.project-digital-circus-clicker::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailPage.project-meme-tavern::before,
+  .detailPage.project-meme-tavern::after,
+  .detailPage.project-digital-circus-clicker::before,
+  .detailPage.project-digital-circus-clicker::after,
+  .detailPage.project-digital-circus-clicker .projectBuildBlock::before {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,5 @@
+PORT=5050
+CLIENT_URL=http://localhost:5173
+CONTACT_TO=nikiblok29@gmail.com
+MAIL_USER=nikiblok29@gmail.com
+MAIL_PASS=258789

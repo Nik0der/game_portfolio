@@ -1,0 +1,20 @@
+/* Separate visual for Forest Survival Prototype */
+
+.project-forest-survival-prototype,
+[data-project-id="forest-survival-prototype"] {
+  --project-bg: url("/images/portfolio/forest-survival-card-bg.jpg") !important;
+}
+
+.project-forest-survival-prototype::before,
+[data-project-id="forest-survival-prototype"]::before {
+  background-image: url("/images/portfolio/forest-survival-card-bg.jpg") !important;
+  background-position: center right !important;
+}
+
+.project-forest-survival-prototype .finalFloatingImage,
+.project-forest-survival-prototype .floatingArtImage,
+[data-project-id="forest-survival-prototype"] .finalFloatingImage,
+[data-project-id="forest-survival-prototype"] .floatingArtImage {
+  background-image: url("/images/portfolio/forest-survival-preview.jpg") !important;
+  background-position: center !important;
+}

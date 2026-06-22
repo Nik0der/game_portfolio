@@ -1,0 +1,109 @@
+/* Fix right preview image: add wrapper feel and stop vertical cropping */
+
+.floatingGameArt {
+  height: 460px !important;
+  min-height: 460px !important;
+  max-height: 460px !important;
+  padding: 18px !important;
+  box-sizing: border-box !important;
+}
+
+.floatingArtImage {
+  inset: 18px 18px 64px 18px !important;
+  border-radius: 30px !important;
+
+  /* главное: картинка больше не режется сверху/снизу */
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+
+  /* красивая подложка за картинкой */
+  background-color: rgba(3, 5, 12, .56) !important;
+  box-shadow:
+    0 34px 110px rgba(0,0,0,.58),
+    0 0 90px rgba(105, 218, 255, .10),
+    inset 0 0 0 1px rgba(255,255,255,.08),
+    inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.floatingArtImage::before {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.12), transparent 24%, transparent 76%, rgba(255,255,255,.06)),
+    radial-gradient(circle at 50% 50%, rgba(120,230,255,.10), transparent 42%),
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.18)) !important;
+}
+
+/* внешняя "обёртка" вокруг изображения */
+.floatingGameArt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025)),
+    rgba(5, 8, 18, .36);
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(14px);
+  z-index: -1;
+}
+
+.floatingArtBadges {
+  left: 34px !important;
+  right: 34px !important;
+  bottom: 32px !important;
+}
+
+.floatingArtShadow {
+  left: 13% !important;
+  right: 13% !important;
+  bottom: -4px !important;
+}
+
+/* если где-то ещё используется старая preview-рамка */
+.onePreviewImage,
+.premiumPreviewImage {
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-color: rgba(3,5,12,.58) !important;
+}
+
+/* фикс под мобильный */
+@media (max-width: 1100px) {
+  .floatingGameArt {
+    height: 360px !important;
+    min-height: 360px !important;
+    max-height: 360px !important;
+  }
+
+  .floatingArtImage {
+    inset: 14px 14px 58px 14px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .floatingGameArt {
+    height: 285px !important;
+    min-height: 285px !important;
+    max-height: 285px !important;
+    padding: 12px !important;
+  }
+
+  .floatingArtImage {
+    inset: 12px 12px 54px 12px !important;
+    border-radius: 22px !important;
+  }
+
+  .floatingGameArt::before {
+    border-radius: 26px;
+  }
+
+  .floatingArtBadges {
+    left: 22px !important;
+    right: 22px !important;
+    bottom: 24px !important;
+  }
+}

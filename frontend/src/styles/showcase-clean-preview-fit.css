@@ -1,0 +1,264 @@
+/* Clean showcase: no extra preview backing, no black top/right lines, text/buttons fit */
+
+.oneShowcaseCard,
+.premiumSpotlightCard,
+.spotlightWithProjectBg {
+  height: 720px !important;
+  min-height: 720px !important;
+  max-height: 720px !important;
+  border-radius: 30px !important;
+  overflow: hidden !important;
+}
+
+/* убираем черные/лишние линии сверху и справа */
+.oneShowcaseCard,
+.premiumSpotlightCard,
+.spotlightWithProjectBg,
+.floatingGameArt,
+.floatingArtImage {
+  border-top-color: rgba(255,255,255,.10) !important;
+  border-right-color: rgba(255,255,255,.08) !important;
+}
+
+.oneShowcaseCard::after {
+  background:
+    linear-gradient(90deg, rgba(3,5,12,.99) 0%, rgba(3,5,12,.92) 35%, rgba(3,5,12,.58) 64%, rgba(3,5,12,.25) 100%),
+    radial-gradient(circle at 78% 35%, rgba(100,210,255,.11), transparent 34%),
+    radial-gradient(circle at 86% 74%, rgba(255,193,84,.09), transparent 28%) !important;
+}
+
+/* главный контент ниже и компактнее */
+.oneShowcaseInner,
+.premiumSpotlightInner {
+  height: 600px !important;
+  min-height: 600px !important;
+  max-height: 600px !important;
+  padding: 44px 72px 24px !important;
+  align-items: center !important;
+  gap: 46px !important;
+  overflow: visible !important;
+}
+
+.oneShowcaseText,
+.premiumSpotlightText {
+  max-width: 680px !important;
+  transform: none !important;
+}
+
+.oneBadgeRow,
+.premiumBadgeRow {
+  margin-bottom: 18px !important;
+}
+
+.oneProjectIcon,
+.premiumProjectIcon {
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 15px !important;
+}
+
+/* заголовки компактнее, чтобы кнопки влезали */
+.oneShowcaseText h3,
+.premiumSpotlightText h3 {
+  font-size: clamp(54px, 5.6vw, 86px) !important;
+  line-height: .92 !important;
+  max-height: 170px !important;
+  letter-spacing: -0.075em !important;
+  -webkit-line-clamp: 2 !important;
+}
+
+.oneDescription,
+.premiumDescription {
+  margin-top: 20px !important;
+  font-size: clamp(17px, 1.35vw, 21px) !important;
+  line-height: 1.42 !important;
+  max-height: 92px !important;
+  -webkit-line-clamp: 3 !important;
+}
+
+.oneRole,
+.premiumRole {
+  margin-top: 20px !important;
+  padding: 13px 16px !important;
+  min-height: 54px !important;
+  max-height: 62px !important;
+  gap: 14px !important;
+}
+
+.oneTags,
+.premiumTags {
+  margin-top: 18px !important;
+  max-height: 78px !important;
+  gap: 9px !important;
+}
+
+.oneTags span,
+.premiumTags span {
+  padding: 8px 13px !important;
+  font-size: 13px !important;
+}
+
+.oneActions,
+.premiumActions {
+  margin-top: 22px !important;
+  max-height: 58px !important;
+  min-height: 54px !important;
+  overflow: visible !important;
+}
+
+.oneActions .btn,
+.premiumActions .btn {
+  min-height: 48px !important;
+  padding: 0 18px !important;
+  font-size: 15px !important;
+}
+
+/* справа: убираем подложку/окно, оставляем только сам арт */
+.floatingGameArt {
+  height: 420px !important;
+  min-height: 420px !important;
+  max-height: 420px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.floatingGameArt::before {
+  display: none !important;
+}
+
+.floatingArtImage {
+  inset: 0 0 54px 0 !important;
+  border-radius: 26px !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow:
+    0 34px 100px rgba(0,0,0,.48),
+    0 0 70px rgba(105,218,255,.08) !important;
+}
+
+/* лёгкий край без жирной подложки */
+.floatingArtImage::before {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.10), transparent 24%, transparent 80%, rgba(255,255,255,.04)),
+    linear-gradient(180deg, transparent 60%, rgba(0,0,0,.35)) !important;
+}
+
+.floatingArtBadges {
+  left: 18px !important;
+  right: 18px !important;
+  bottom: 18px !important;
+}
+
+.floatingArtBadges span {
+  min-height: 34px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+  background: rgba(4, 7, 15, .72) !important;
+  border-color: rgba(255,255,255,.14) !important;
+}
+
+.floatingArtShadow {
+  bottom: -10px !important;
+  height: 44px !important;
+  opacity: .38 !important;
+}
+
+/* нижняя навигация компактнее, но читаемая */
+.oneProjectNav,
+.premiumProjectNav {
+  height: 120px !important;
+  max-height: 120px !important;
+}
+
+.oneProjectNav button,
+.premiumProjectNav button {
+  height: 78px !important;
+  min-height: 78px !important;
+  padding: 14px 18px !important;
+}
+
+.oneProjectNav button span,
+.premiumProjectNav button span {
+  font-size: 19px !important;
+}
+
+.oneProjectNav button img,
+.premiumProjectNav button img {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.oneProjectNav button b,
+.premiumProjectNav button b {
+  font-size: 15px !important;
+  line-height: 1.05 !important;
+}
+
+/* верхний заголовок ближе и не съедает высоту */
+.oneShowcaseTop {
+  margin-bottom: 16px !important;
+}
+
+.oneShowcaseTop h2 {
+  font-size: clamp(50px, 6.2vw, 84px) !important;
+}
+
+/* адаптив */
+@media (max-width: 1100px) {
+  .oneShowcaseCard,
+  .premiumSpotlightCard,
+  .spotlightWithProjectBg {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+  }
+
+  .oneShowcaseInner,
+  .premiumSpotlightInner {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 34px 24px 24px !important;
+  }
+
+  .floatingGameArt {
+    height: 330px !important;
+    min-height: 330px !important;
+    max-height: 330px !important;
+  }
+
+  .oneActions,
+  .premiumActions {
+    max-height: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .oneShowcaseText h3,
+  .premiumSpotlightText h3 {
+    font-size: clamp(42px, 12vw, 68px) !important;
+    max-height: none !important;
+  }
+
+  .floatingGameArt {
+    height: 260px !important;
+    min-height: 260px !important;
+    max-height: 260px !important;
+  }
+
+  .floatingArtImage {
+    inset: 0 0 46px 0 !important;
+    border-radius: 20px !important;
+  }
+
+  .oneProjectNav,
+  .premiumProjectNav {
+    height: auto !important;
+    max-height: none !important;
+  }
+}

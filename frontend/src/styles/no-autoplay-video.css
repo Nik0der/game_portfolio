@@ -1,0 +1,43 @@
+/* No autoplay video patch */
+
+/* Карточки и главная витрина снова показывают только красивые превью-картинки.
+   Видео запускается только по клику в модальном окне или на вкладке "Видео". */
+
+.cardPreviewVideo,
+.visualFrame video {
+  display: none !important;
+}
+
+.projectMedia {
+  background-size: cover;
+  background-position: center;
+}
+
+.visualFrame {
+  background-size: cover;
+  background-position: center;
+}
+
+.hoverVideoButton {
+  opacity: 0;
+}
+
+.projectCard:hover .hoverVideoButton {
+  opacity: 1;
+}
+
+/* Архивный survival-прототип честно выглядит как демонстрация прошлого опыта, а не как текущий активный билд */
+.theme-forest .statusBadge.prototype,
+.statusBadge.prototype {
+  background: rgba(255, 180, 72, .15);
+  color: #ffd28a;
+  border-color: rgba(255, 180, 72, .28);
+}
+
+.clipGallery video {
+  filter: brightness(.74) saturate(.9);
+}
+
+.clipCard:hover video {
+  filter: brightness(.92) saturate(1);
+}

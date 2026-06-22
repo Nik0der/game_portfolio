@@ -1,0 +1,620 @@
+[
+  {
+    "id": "shadow-of-the-nav",
+    "title": "Shadows of the Nav",
+    "subtitle": "Мобильный / ПК хоррор по славянскому фольклору",
+    "category": "game",
+    "priority": 1,
+    "status": "В разработке",
+    "statusType": "development",
+    "platforms": [
+      "Windows",
+      "Android"
+    ],
+    "engine": "Unity",
+    "cover": "/images/portfolio/shadow-nav-card-bg.jpg",
+    "icon": "/icons/shadow-icon.jpg",
+    "theme": "nav",
+    "stack": [
+      "Unity",
+      "C#",
+      "Mobile UI",
+      "Stealth",
+      "Puzzle Design",
+      "Narrative Design"
+    ],
+    "description": "Авторский FPS-хоррор по славянскому фольклору: стелс, руны, записки, головоломки и собственный лор с монстрами.",
+    "longDescription": "Игрок оказывается в усадьбе Хозяина и раскрывает историю через окружение, записки, ритуальные предметы и встречи с существами славянского фольклора.",
+    "shortRole": "Геймплей, мобильное управление, UI, головоломки, лор.",
+    "myRole": [
+      "Разработка игровых механик на C#",
+      "Мобильное управление и UI",
+      "Система записок, ключей и головоломок",
+      "Лор, монстры и структура прохождения",
+      "Сборки под ПК и Android"
+    ],
+    "features": [
+      "Хоррор от первого лица",
+      "Стелс",
+      "Головоломки",
+      "Лор через окружение",
+      "Мобильный UI"
+    ],
+    "details": {
+      "goal": "Сделать атмосферный мобильный/ПК хоррор с сильной славянской идентичностью.",
+      "gameplay": [
+        "Исследование усадьбы",
+        "Стелс и побег от монстра",
+        "Записки и лор",
+        "Руны и предметные головоломки",
+        "Переходы между локациями"
+      ],
+      "nextSteps": [
+        "Собрать трейлер",
+        "Подготовить демо-билд",
+        "Усилить кат-сцены",
+        "Оформить страницу проекта"
+      ]
+    },
+    "media": {
+      "trailer": "",
+      "clips": [
+        {
+          "title": "Диалог и атмосфера",
+          "src": "/videos/shadow/shadow-dialogue-1.mp4",
+          "poster": "/videos/shadow/shadow-dialogue-1.jpg"
+        },
+        {
+          "title": "Комната Хозяина",
+          "src": "/videos/shadow/shadow-dialogue-2.mp4",
+          "poster": "/videos/shadow/shadow-dialogue-2.jpg"
+        },
+        {
+          "title": "Тёмная комната",
+          "src": "/videos/shadow/shadow-room.mp4",
+          "poster": "/videos/shadow/shadow-room.jpg"
+        },
+        {
+          "title": "Ритуальный момент",
+          "src": "/videos/shadow/shadow-ritual.mp4",
+          "poster": "/videos/shadow/shadow-ritual.jpg"
+        },
+        {
+          "title": "Коридор усадьбы",
+          "src": "/videos/shadow/shadow-corridor.mp4",
+          "poster": "/videos/shadow/shadow-corridor.jpg"
+        }
+      ],
+      "screenshots": []
+    },
+    "links": {
+      "itch": "",
+      "github": "",
+      "trailer": "",
+      "windows": "",
+      "android": "",
+      "webgl": "",
+      "report": ""
+    },
+    "buildInfo": {
+      "kind": "windows-demo",
+      "folder": "frontend/public/builds/shadows-demo",
+      "entry": "",
+      "ready": false,
+      "note": "Для Shadows лучше сначала видео и короткий Windows demo. WebGL только если сцена лёгкая."
+    },
+    "visuals": {
+      "cardBackground": "/images/portfolio/shadow-nav-card-bg.jpg",
+      "heroBackground": "/images/portfolio/shadow-nav-card-bg.jpg",
+      "previewImage": "/images/portfolio/shadow-nav-card-bg.jpg"
+    },
+    "background": "/images/portfolio/shadow-nav-card-bg.jpg"
+  },
+  {
+    "id": "forest-survival-prototype",
+    "title": "Прототип выживания в лесу",
+    "subtitle": "Архивный survival-прототип про Коловертыша",
+    "category": "game",
+    "priority": 2,
+    "status": "Архивный прототип",
+    "statusType": "prototype",
+    "platforms": [
+      "Android",
+      "Windows"
+    ],
+    "engine": "Unity",
+    "cover": "/images/portfolio/forest-survival-card-bg.jpg",
+    "icon": "/icons/forest-survival-icon.jpg",
+    "theme": "forest",
+    "stack": [
+      "Unity",
+      "C#",
+      "Mobile Controls",
+      "Survival",
+      "Inventory",
+      "Crafting"
+    ],
+    "description": "Архивный survival-прототип: лесная атмосфера, костёр, сбор ресурсов и базовый loop выживания.",
+    "longDescription": "Архивный прототип выживания в лесу во вселенной Shadows of the Nav. Главный герой — Коловертыш с топором: он собирает ресурсы, выживает у костра и сталкивается с существами вроде Оплетая, Навки и Молчальника. Исходники проекта сейчас не сохранились, поэтому в портфолио он представлен честно: как демонстрация прошлого опыта, идеи и визуального направления.",
+    "shortRole": "Survival loop, лесная локация, UI, управление.",
+    "myRole": [
+      "Настройка мобильного управления",
+      "Система задач и подсказок",
+      "Сбор ресурсов",
+      "Базовая survival-прогрессия",
+      "UI под телефон"
+    ],
+    "features": [
+      "Коловертыш как герой",
+      "Лесное выживание",
+      "Сбор ресурсов",
+      "Монстры Нави",
+      "Архивный прототип"
+    ],
+    "details": {
+      "goal": "Показать опыт работы с survival-прототипом во вселенной Shadows of the Nav. Проект архивный: исходники сейчас не сохранились, поэтому он представлен через видео и визуальную концепцию.",
+      "gameplay": [
+        "Игрок управляет Коловертышем",
+        "Сбор ресурсов в лесу",
+        "Костёр и базовое выживание",
+        "Простые задачи и взаимодействия",
+        "Угроза от существ Нави"
+      ],
+      "nextSteps": [
+        "Не выдавать как готовый активный билд",
+        "Оставить как демонстрацию прошлого опыта",
+        "Позже можно пересобрать идею заново",
+        "Если проект восстановится — добавить билд и ссылку"
+      ]
+    },
+    "media": {
+      "trailer": "",
+      "clips": [
+        {
+          "title": "Геймплей в лесу",
+          "src": "/videos/survival/forest-survival-gameplay.mp4",
+          "poster": "/videos/survival/forest-survival-gameplay.jpg"
+        }
+      ],
+      "screenshots": []
+    },
+    "links": {
+      "itch": "",
+      "github": "",
+      "trailer": "",
+      "android": "",
+      "windows": "",
+      "webgl": "",
+      "report": ""
+    },
+    "background": "/images/portfolio/forest-survival-card-bg.jpg",
+    "visuals": {
+      "cardBackground": "/images/portfolio/forest-survival-card-bg.jpg",
+      "heroBackground": "/images/portfolio/forest-survival-card-bg.jpg",
+      "previewImage": "/images/portfolio/forest-survival-preview.jpg"
+    }
+  },
+  {
+    "id": "meme-tavern",
+    "title": "Meme Tavern",
+    "subtitle": "Карточная таверна",
+    "category": "game",
+    "priority": 3,
+    "status": "Играбельный прототип",
+    "statusType": "playable",
+    "platforms": [
+      "WebGL",
+      "Windows"
+    ],
+    "engine": "Unity",
+    "cover": "/images/portfolio/meme-tavern-fun-card-bg.jpg",
+    "icon": "/icons/tavern-icon.jpg",
+    "theme": "tavern",
+    "stack": [
+      "Unity",
+      "C#",
+      "Game Economy",
+      "Cards",
+      "UI",
+      "WebGL"
+    ],
+    "description": "Опубликованный WebGL-кликер/менеджмент: карточки, посетители, экономика, комнаты, сундуки и награды.",
+    "longDescription": "Игрок открывает сундуки, собирает карты, прокачивает комнаты и обслуживает гостей. Проект показывает core loop, карточную коллекцию, экономику и UI.",
+    "shortRole": "Экономика карточек, комнаты, награды, WebGL/Yandex Games.",
+    "myRole": [
+      "Разработка core loop",
+      "Система карт и гостей",
+      "Баланс экономики",
+      "UI коллекции и улучшений",
+      "Подготовка WebGL-билда"
+    ],
+    "features": [
+      "Карты",
+      "Сундуки",
+      "Коллекция",
+      "Экономика",
+      "WebGL"
+    ],
+    "details": {
+      "goal": "Сделать лёгкую, яркую и понятную игру с коллекцией и прогрессией.",
+      "gameplay": [
+        "Открытие сундуков",
+        "Сбор карт",
+        "Прокачка комнат",
+        "Обслуживание гостей",
+        "Заработок и улучшения"
+      ],
+      "nextSteps": [
+        "Добавить больше карт",
+        "Улучшить баланс",
+        "Оформить страницу WebGL",
+        "Добавить аналитику"
+      ]
+    },
+    "media": {
+      "trailer": "",
+      "clips": [],
+      "screenshots": []
+    },
+    "links": {
+      "itch": "",
+      "github": "",
+      "trailer": "",
+      "webgl": "/play/tavern",
+      "windows": "",
+      "android": "",
+      "report": "",
+      "demo": "/play/tavern",
+      "play": "/play/tavern"
+    },
+    "buildInfo": {
+      "kind": "webgl-demo",
+      "folder": "frontend/public/builds/meme-tavern-webgl",
+      "entry": "/builds/meme-tavern-webgl/index.html",
+      "ready": false,
+      "note": "Можно положить WebGL-билд Meme Tavern."
+    },
+    "visuals": {
+      "cardBackground": "/images/portfolio/meme-tavern-fun-card-bg.jpg",
+      "heroBackground": "/images/portfolio/meme-tavern-fun-card-bg.jpg",
+      "previewImage": "/images/portfolio/meme-tavern-fun-card-bg.jpg"
+    },
+    "background": "/images/portfolio/meme-tavern-fun-card-bg.jpg",
+    "demoUrl": "/play/tavern",
+    "playUrl": "/play/tavern",
+    "buildUrl": "/play/tavern",
+    "webglUrl": "/play/tavern"
+  },
+  {
+    "id": "pc-platformer",
+    "title": "Sci-fi платформер",
+    "subtitle": "Играбельное WebGL-демо",
+    "category": "game",
+    "priority": 4,
+    "status": "WebGL-демо готово",
+    "statusType": "playable",
+    "platforms": [
+      "WebGL",
+      "Windows"
+    ],
+    "engine": "Unity",
+    "cover": "/images/portfolio/platformer-cinematic-bg.jpg",
+    "icon": "/images/portfolio/platformer-cinematic-icon.jpg",
+    "theme": "platformer",
+    "stack": [
+      "Unity",
+      "C#",
+      "WebGL",
+      "Level Design",
+      "Game Design"
+    ],
+    "description": "WebGL-демо sci-fi платформера: стрельба, ближняя атака, враги, сбор деталей, магазин улучшений и босс.",
+    "longDescription": "ПК-платформер в sci-fi стиле: управление с клавиатуры, платформы, враги, улучшения, модули и короткая демонстрационная WebGL-версия. WebGL используется как удобный способ быстро показать проект в браузере без передачи исходников.",
+    "shortRole": "Управление, бой, враги, магазин улучшений, WebGL-билд.",
+    "myRole": [
+      "Контроллер игрока для ПК",
+      "Управление с клавиатуры",
+      "Уровни, препятствия и боевые элементы",
+      "Система прогрессии и целей",
+      "Подготовка WebGL-демо для портфолио"
+    ],
+    "features": [
+      "ПК-управление",
+      "Платформинг",
+      "Враги",
+      "Улучшения",
+      "WebGL-демо"
+    ],
+    "details": {
+      "goal": "Показать короткую браузерную демонстрацию ПК-платформера: обучение, один уровень, базовые механики и ограниченный объём контента.",
+      "gameplay": [
+        "Движение на A/D или стрелки",
+        "Прыжок на Space",
+        "Атака на ЛКМ или J, если включена в демо",
+        "Сбор модуля улучшения",
+        "Переход к финишу или порталу"
+      ],
+      "nextSteps": [
+        "Дополнить демо обучающими подсказками",
+        "Добавить финальный экран демо",
+        "Сделать отдельную обложку платформера",
+        "Подготовить короткое видео прохождения"
+      ]
+    },
+    "media": {
+      "trailer": "",
+      "clips": [],
+      "screenshots": []
+    },
+    "links": {
+      "itch": "",
+      "github": "",
+      "trailer": "",
+      "android": "",
+      "windows": "",
+      "webgl": "/play/platformer",
+      "report": "",
+      "demo": "/play/platformer"
+    },
+    "buildInfo": {
+      "kind": "webgl-demo",
+      "folder": "frontend/public/builds/platformer-webgl",
+      "entry": "/builds/platformer-webgl/index.html",
+      "ready": true,
+      "note": "WebGL-демо загружено. Можно запускать прямо из портфолио.",
+      "sitePage": "/play/platformer"
+    },
+    "visuals": {
+      "cardBackground": "/images/portfolio/platformer-cinematic-bg.jpg",
+      "heroBackground": "/images/portfolio/platformer-cinematic-bg.jpg",
+      "previewImage": "/images/portfolio/platformer-cinematic-bg.jpg"
+    },
+    "background": "/images/portfolio/platformer-cinematic-bg.jpg"
+  },
+  {
+    "id": "digital-circus-clicker",
+    "title": "Digital Circus Clicker",
+    "subtitle": "Clicker prototype",
+    "category": "game",
+    "priority": 5,
+    "status": "Прототип",
+    "statusType": "prototype",
+    "platforms": [
+      "WebGL",
+      "Windows"
+    ],
+    "engine": "Unity / HTML5",
+    "cover": "/images/portfolio/digital-circus-card-bg.jpg",
+    "icon": "/icons/circus-icon.jpg",
+    "theme": "circus",
+    "stack": [
+      "Clicker",
+      "Idle Economy",
+      "Upgrade System",
+      "Animation",
+      "UI"
+    ],
+    "description": "Яркий clicker-прототип в стиле цифрового цирка: клики, монеты, сундуки, карточки, награды и быстрый прогресс.",
+    "longDescription": "Прототип кликера с быстрым циклом награды, визуальными эффектами, апгрейдами и понятной экономикой.",
+    "shortRole": "Clicker loop, награды, карточки, сундуки, UI и эффекты.",
+    "myRole": [
+      "Система кликов и дохода",
+      "Магазин улучшений",
+      "Анимации и эффекты",
+      "UI прогресса",
+      "Баланс прокачки"
+    ],
+    "features": [
+      "Clicker",
+      "Монеты",
+      "Улучшения",
+      "Эффекты",
+      "Idle economy"
+    ],
+    "details": {
+      "goal": "Сделать визуально цепляющий кликер с быстрым ощущением награды.",
+      "gameplay": [
+        "Клик по кнопке",
+        "Получение монет",
+        "Покупка апгрейдов",
+        "Рост дохода",
+        "Визуальные эффекты"
+      ],
+      "nextSteps": [
+        "Добавить больше апгрейдов",
+        "Сделать WebGL-демо",
+        "Добавить звуки",
+        "Улучшить баланс"
+      ]
+    },
+    "media": {
+      "trailer": "",
+      "clips": [],
+      "screenshots": []
+    },
+    "links": {
+      "itch": "",
+      "github": "",
+      "trailer": "",
+      "webgl": "/play/circus",
+      "windows": "",
+      "android": "",
+      "report": "",
+      "demo": "/play/circus",
+      "play": "/play/circus"
+    },
+    "visuals": {
+      "cardBackground": "/images/portfolio/digital-circus-card-bg.jpg",
+      "heroBackground": "/images/portfolio/digital-circus-card-bg.jpg",
+      "previewImage": "/images/portfolio/digital-circus-preview.jpg"
+    },
+    "background": "/images/portfolio/digital-circus-card-bg.jpg",
+    "demoUrl": "/play/circus",
+    "playUrl": "/play/circus",
+    "buildUrl": "/play/circus",
+    "webglUrl": "/play/circus"
+  },
+  {
+    "id": "graphs-and-databases",
+    "title": "Графы и базы данных",
+    "subtitle": "Учебные визуализации и работа с данными",
+    "category": "technical",
+    "priority": 6,
+    "status": "Учебный проект",
+    "statusType": "university",
+    "platforms": [
+      "Windows"
+    ],
+    "engine": "Unity",
+    "cover": "/images/portfolio/cv-heatmap-card-bg.jpg",
+    "icon": "/icons/data-icon.jpg",
+    "theme": "data",
+    "stack": [
+      "Unity",
+      "C#",
+      "Graphs",
+      "Database",
+      "Visualization"
+    ],
+    "description": "Учебные работы с визуализацией графов, расчётами, интерфейсом и демонстрацией данных.",
+    "longDescription": "Проект показывает учебные задачи с графами и базами данных: визуализация, расчёты, UI-панели и демонстрация результатов в Unity.",
+    "shortRole": "Визуализация графов, расчёты, UI, демонстрация данных.",
+    "myRole": [
+      "Визуализация графов",
+      "Работа с данными",
+      "UI для параметров и результатов",
+      "Демонстрация расчётов",
+      "Подготовка видео для защиты"
+    ],
+    "features": [
+      "Графы",
+      "Базы данных",
+      "Визуализация",
+      "UI",
+      "Учебная защита"
+    ],
+    "details": {
+      "goal": "Показать учебные алгоритмы и данные в наглядном интерактивном виде.",
+      "gameplay": [
+        "Пользователь видит граф/сцену",
+        "Меняет параметры",
+        "Получает расчёты",
+        "Смотрит визуальный результат"
+      ],
+      "nextSteps": [
+        "Добавить больше подписей",
+        "Сделать отдельные видео по темам",
+        "Подготовить короткую демонстрацию для портфолио"
+      ]
+    },
+    "media": {
+      "trailer": "",
+      "clips": [
+        {
+          "title": "Демонстрация графов и данных",
+          "src": "/videos/education/graphs-db-demo.mp4",
+          "poster": "/videos/education/graphs-db-demo.jpg"
+        },
+        {
+          "title": "Короткий фрагмент",
+          "src": "/videos/education/graphs-short-demo.mp4",
+          "poster": "/videos/education/graphs-short-demo.jpg"
+        }
+      ],
+      "screenshots": []
+    },
+    "links": {
+      "github": "",
+      "report": "",
+      "build": "",
+      "itch": "",
+      "trailer": "",
+      "windows": "",
+      "android": "",
+      "webgl": ""
+    },
+    "background": "/images/portfolio/cv-heatmap-card-bg.jpg",
+    "visuals": {
+      "cardBackground": "/images/portfolio/cv-heatmap-card-bg.jpg",
+      "heroBackground": "/images/portfolio/cv-heatmap-card-bg.jpg",
+      "previewImage": "/images/portfolio/cv-heatmap-card-bg.jpg"
+    }
+  },
+  {
+    "id": "cv-heatmap",
+    "title": "CV Heatmap",
+    "subtitle": "Computer Vision + Unity",
+    "category": "technical",
+    "priority": 7,
+    "status": "Техническое демо",
+    "statusType": "technical",
+    "platforms": [
+      "Windows",
+      "Web"
+    ],
+    "engine": "Unity + OpenCV",
+    "cover": "/images/portfolio/cv-heatmap-card-bg.jpg",
+    "icon": "/icons/heatmap-icon.jpg",
+    "theme": "heatmap",
+    "stack": [
+      "OpenCV",
+      "ASP.NET",
+      "Unity",
+      "C#",
+      "API",
+      "Computer Vision"
+    ],
+    "description": "Техническое демо: компьютерное зрение отслеживает следы, строит теплокарту, а Unity-монстр использует данные для преследования.",
+    "longDescription": "Технический проект, где computer vision собирает данные движения, строит тепловую карту следов и передаёт результат в Unity через API.",
+    "shortRole": "OpenCV, WebSocket API, Unity-интеграция, логика преследования.",
+    "myRole": [
+      "OpenCV-обработка движения",
+      "API для передачи данных",
+      "Интеграция с Unity",
+      "Поведение врага на основе теплокарты",
+      "Визуализация результата"
+    ],
+    "features": [
+      "CV",
+      "API",
+      "Heatmap",
+      "Unity",
+      "AI behavior"
+    ],
+    "details": {
+      "goal": "Показать, как внешние данные компьютерного зрения могут влиять на игровую сцену.",
+      "gameplay": [
+        "Камера видит движение",
+        "Строится карта следов",
+        "Данные идут через API",
+        "Unity реагирует на теплокарту"
+      ],
+      "nextSteps": [
+        "Добавить запись демо",
+        "Оптимизировать API",
+        "Сделать визуализацию в браузере"
+      ]
+    },
+    "media": {
+      "trailer": "",
+      "clips": [],
+      "screenshots": []
+    },
+    "links": {
+      "demo": "",
+      "github": "",
+      "report": "",
+      "itch": "",
+      "trailer": "",
+      "windows": "",
+      "android": "",
+      "webgl": ""
+    },
+    "visuals": {
+      "cardBackground": "/images/portfolio/cv-heatmap-card-bg.jpg",
+      "heroBackground": "/images/portfolio/cv-heatmap-card-bg.jpg",
+      "previewImage": "/images/portfolio/cv-heatmap-card-bg.jpg"
+    },
+    "background": "/images/portfolio/cv-heatmap-card-bg.jpg"
+  }
+]
